@@ -16,9 +16,10 @@ export default function Logo({ isDarkTheme = false, className = "" }) {
       data-name="Layer 1"
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 2827.11 1469.4"
-      className={`h-[18px] sm:h-5 w-auto fill-current transition-all duration-700 ${
+      className={`h-[18px] sm:h-5 w-auto block shrink-0 fill-current transition-all duration-700 ${
         isDarkTheme ? "text-white" : "text-[#11110f]"
       } ${className}`}
+      style={{ minHeight: "18px", aspectRatio: "2827.11/1469.4" }}
       aria-label="Vorantir logo"
     >
       <path d="M1906.84,1713.71,1803.6,1977.23h-24.78l-103.24-263.52H1697l94.34,239.45,94.34-239.45Z" transform="translate(-748.18 -1110.77)" />

@@ -65,9 +65,10 @@ export default function AIVisibilityVsSEOPage() {
     <BlogPostLayout meta={meta} toc={toc} relatedPosts={relatedPosts}>
       <div className="blog-content space-y-8 text-[#11110f]">
 
-        <div className="rounded-2xl bg-black text-white p-6 sm:p-8 mb-10">
-          <div className="text-[11px] uppercase tracking-[0.2em] text-white/50 mb-4">Key Takeaways</div>
-          <ul className="space-y-2.5">
+        {/* Key Takeaways */}
+        <div className="rounded-2xl bg-white/45 border border-black/10 p-6 sm:p-8 mb-10">
+          <div className="text-[11px] uppercase tracking-[0.2em] text-black/55 mb-4 font-semibold">Key Takeaways</div>
+          <ul className="space-y-3.5">
             {[
               "AI visibility and SEO are complementary disciplines — not alternatives. Enterprises need both.",
               "AI visibility measures how your brand appears in AI-synthesized responses; SEO measures search engine rankings.",
@@ -75,8 +76,8 @@ export default function AIVisibilityVsSEOPage() {
               "Industries with high-consideration purchase cycles (B2B SaaS, professional services, finance) face the highest AI visibility risk.",
               "A dual-stack strategy optimizes for both human search behavior and AI-synthesized responses simultaneously.",
             ].map((item, i) => (
-              <li key={i} className="flex items-start gap-3 text-[14px] sm:text-[15px] text-white/80 leading-[1.6]">
-                <span className="text-white/30 shrink-0 mt-0.5 font-mono text-[11px]">0{i + 1}</span>
+              <li key={i} className="flex items-start gap-3.5 text-[14px] sm:text-[15px] text-black/75 leading-[1.65]">
+                <span className="text-black/35 shrink-0 mt-0.5 font-mono text-[11px]">0{i + 1}</span>
                 {item}
               </li>
             ))}

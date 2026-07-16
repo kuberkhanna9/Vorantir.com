@@ -156,16 +156,16 @@ export default function BlogIndexPage() {
       )}
 
       {/* Category Filter */}
-      <section className="px-4 sm:px-6 lg:px-10 pb-6">
+      <section className="px-4 sm:px-6 lg:px-10 pb-8">
         <div className="max-w-7xl mx-auto">
-          <div className="flex gap-3 flex-wrap">
+          <div className="flex gap-2.5 flex-wrap border-b border-black/5 pb-6">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`rounded-full px-5 py-2 text-[12px] uppercase tracking-[0.15em] font-medium transition-all duration-300 ${activeCategory === cat
-                  ? "bg-black text-white shadow-[0_8px_20px_rgba(0,0,0,0.15)]"
-                  : "bg-black/5 text-black/55 hover:bg-black/10"
+                className={`rounded-full px-5 py-2 text-[11px] uppercase tracking-[0.18em] font-medium transition-all duration-300 ${activeCategory === cat
+                  ? "bg-[#11110f] text-white shadow-[0_4px_12px_rgba(0,0,0,0.12)]"
+                  : "bg-transparent text-[#11110f]/50 hover:text-[#11110f] hover:bg-black/5"
                   }`}
               >
                 {cat}
@@ -178,38 +178,40 @@ export default function BlogIndexPage() {
       {/* Blog Grid */}
       <section className="px-4 sm:px-6 lg:px-10 pb-24 sm:pb-36">
         <div className="max-w-7xl mx-auto">
-          <div className="text-[11px] uppercase tracking-[0.22em] text-black/35 mb-6 border-t border-black/8 pt-6">
-            {activeCategory === "All" ? "All Articles" : activeCategory}
-          </div>
-
           {filteredPosts.length === 0 ? (
-            <div className="py-16 text-center text-black/40 text-[15px]">
-              No articles in this category yet.
+            <div className="py-20 text-center text-black/40 text-[15px] font-light">
+              No articles found in this category.
             </div>
           ) : (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
               {filteredPosts.map((post) => (
                 <article
                   key={post.slug}
                   onClick={() => goToPost(post.slug)}
-                  className="group rounded-[20px] bg-white border border-black/5 p-7 hover:shadow-[0_15px_40px_rgba(0,0,0,0.08)] transition-all duration-500 cursor-pointer hover:-translate-y-0.5 flex flex-col"
+                  className="group flex flex-col justify-between cursor-pointer border-b border-black/8 pb-8 transition-all duration-300 hover:opacity-85"
                 >
-                  <div className="text-[11px] uppercase tracking-[0.18em] text-black/35 mb-4">
-                    {post.category}
+                  <div className="flex flex-col">
+                    {/* Category Tag */}
+                    <div className="text-[10px] uppercase tracking-[0.2em] text-[#11110f]/40 font-semibold mb-4">
+                      {post.category}
+                    </div>
+                    {/* Title */}
+                    <h2 className="font-serif text-[22px] sm:text-[25px] leading-[1.25] tracking-[-0.03em] mb-4 text-[#11110f] group-hover:text-[#11110f]/80 transition-colors">
+                      {post.title}
+                    </h2>
+                    {/* Description */}
+                    <p className="text-[14px] text-black/60 leading-[1.7] mb-6 line-clamp-3 font-light">
+                      {post.excerpt}
+                    </p>
                   </div>
-                  <h2 className="font-serif text-[20px] sm:text-[22px] leading-[1.3] tracking-[-0.02em] mb-3 flex-1 group-hover:opacity-75 transition-opacity">
-                    {post.title}
-                  </h2>
-                  <p className="text-[13px] sm:text-[14px] text-black/55 leading-[1.65] mb-5 line-clamp-3">
-                    {post.excerpt}
-                  </p>
-                  <div className="flex items-center justify-between text-[12px] text-black/35 mt-auto">
-                    <div className="flex items-center gap-3">
+                  {/* Footer metadata */}
+                  <div className="flex items-center justify-between text-[11px] tracking-wider text-black/40 uppercase mt-auto pt-2">
+                    <div className="flex items-center gap-2">
                       <time dateTime={post.date}>{formatDate(post.date)}</time>
                       <span>·</span>
                       <span>{post.readTime}</span>
                     </div>
-                    <span className="text-black/50 group-hover:text-black transition-colors group-hover:translate-x-0.5 transition-transform">→</span>
+                    <span className="text-black/50 group-hover:translate-x-1.5 transition-transform duration-300">→</span>
                   </div>
                 </article>
               ))}

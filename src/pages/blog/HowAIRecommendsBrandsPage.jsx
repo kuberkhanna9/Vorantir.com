@@ -66,9 +66,10 @@ export default function HowAIRecommendsBrandsPage() {
       <div className="blog-content space-y-8 text-[#11110f]">
 
         {/* Key Takeaways */}
-        <div className="rounded-2xl bg-black text-white p-6 sm:p-8 mb-10">
-          <div className="text-[11px] uppercase tracking-[0.2em] text-white/50 mb-4">Key Takeaways</div>
-          <ul className="space-y-2.5">
+        {/* Key Takeaways */}
+        <div className="rounded-2xl bg-white/45 border border-black/10 p-6 sm:p-8 mb-10">
+          <div className="text-[11px] uppercase tracking-[0.2em] text-black/55 mb-4 font-semibold">Key Takeaways</div>
+          <ul className="space-y-3.5">
             {[
               "AI systems recommend brands based on five core factors: training data exposure, entity clarity, source authority, retrieval relevance, and contextual fit.",
               "Each LLM platform (ChatGPT, Gemini, Claude, Perplexity) uses different architectures, meaning your brand may rank differently across each.",
@@ -76,8 +77,8 @@ export default function HowAIRecommendsBrandsPage() {
               "Brands with the highest AI recommendation rates consistently maintain factual, structured, entity-rich content across authoritative channels.",
               "Monitoring your AI recommendation rate is now as critical as tracking search rankings.",
             ].map((item, i) => (
-              <li key={i} className="flex items-start gap-3 text-[14px] sm:text-[15px] text-white/80 leading-[1.6]">
-                <span className="text-white/30 shrink-0 mt-0.5 font-mono text-[11px]">0{i + 1}</span>
+              <li key={i} className="flex items-start gap-3.5 text-[14px] sm:text-[15px] text-black/75 leading-[1.65]">
+                <span className="text-black/35 shrink-0 mt-0.5 font-mono text-[11px]">0{i + 1}</span>
                 {item}
               </li>
             ))}

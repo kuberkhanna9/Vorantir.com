@@ -1,6 +1,7 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import mossyHills from "../../mossy_hills_terrain.png";
 import Logo from "./Logo.jsx";
+import { getCrossDomainNavigateUrl } from "../utils/urls.js";
 
 export default function Footer() {
   const location = useLocation();
@@ -19,10 +20,11 @@ export default function Footer() {
 
   const navigateTo = (page) => {
     window.scrollTo({ top: 0, behavior: "instant" });
-    if (page === "home") {
-      navigate("/");
+    const targetUrl = getCrossDomainNavigateUrl(page, "landing");
+    if (targetUrl.startsWith("/")) {
+      navigate(targetUrl);
     } else {
-      navigate(`/${page}`);
+      window.location.href = targetUrl;
     }
   };
 
