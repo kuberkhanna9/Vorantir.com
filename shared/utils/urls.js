@@ -4,8 +4,8 @@
  * In production, maps to the live domains and subdomains.
  */
 export const getDomainUrl = (subdomain) => {
-  const isDev = 
-    window.location.hostname === "localhost" || 
+  const isDev =
+    window.location.hostname === "localhost" ||
     window.location.hostname === "127.0.0.1";
 
   if (isDev) {
@@ -35,29 +35,35 @@ export const getGlobalUrl = (path = "") => {
   return `${getLandingUrl()}${cleanPath}`;
 };
 
+// Pages that live on the intelligence subdomain
+const INTELLIGENCE_PAGES = new Set([
+  "intelligence",
+  "visibility_intelligence",
+  "source_mapping",
+  "entity_monitoring",
+  "competitive_analysis",
+  "enterprise_ai",
+  "brand_visibility",
+  "strategic_intelligence",
+  "resources",
+]);
+
+// Pages that live on the signal subdomain
+const SIGNAL_PAGES = new Set(["signal"]);
+
 export const getCrossDomainNavigateUrl = (page, currentAppKey) => {
-  // 1. Determine target subdomain mapping
+  // 1. Determine target subdomain
   let targetSubdomain = "landing";
-  if (
-    page === "intelligence" ||
-    page === "visibility_intelligence" ||
-    page === "source_mapping" ||
-    page === "entity_monitoring" ||
-    page === "competitive_analysis" ||
-    page === "enterprise_ai" ||
-    page === "brand_visibility" ||
-    page === "strategic_intelligence" ||
-    page === "resources"
-  ) {
+  if (INTELLIGENCE_PAGES.has(page)) {
     targetSubdomain = "intelligence";
-  } else if (page === "signal") {
+  } else if (SIGNAL_PAGES.has(page)) {
     targetSubdomain = "signal";
   }
 
-  // 2. If target subdomain matches current subdomain, return local route path
+  // 2. If same subdomain → return local route path
   if (targetSubdomain === currentAppKey) {
     if (page === "home") return "/";
-    
+
     let pageRoute = page;
     if (currentAppKey === "landing" && page === "landing") {
       pageRoute = "";

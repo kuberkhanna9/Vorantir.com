@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import LightLayout from "../layouts/LightLayout.jsx";
 import DarkLayout from "../layouts/DarkLayout.jsx";
 
-// Pages
+// ── Core Pages ─────────────────────────────────────────────
 import LandingPage from "../pages/LandingPage.jsx";
 import IntelligencePage from "../pages/IntelligencePage.jsx";
 import SignalPage from "../pages/SignalPage.jsx";
@@ -31,12 +31,24 @@ import EnterpriseAIPage from "../pages/EnterpriseAIPage.jsx";
 import BrandVisibilityPage from "../pages/BrandVisibilityPage.jsx";
 import StrategicIntelligencePage from "../pages/StrategicIntelligencePage.jsx";
 
+// ── New Pages ───────────────────────────────────────────────
+import SocialsPage from "../pages/SocialsPage.jsx";
+import BlogIndexPage from "../pages/BlogIndexPage.jsx";
+
+// ── Blog Posts ──────────────────────────────────────────────
+import GEOGuidePage from "../pages/blog/GEOGuidePage.jsx";
+import HowAIRecommendsBrandsPage from "../pages/blog/HowAIRecommendsBrandsPage.jsx";
+import AIVisibilityVsSEOPage from "../pages/blog/AIVisibilityVsSEOPage.jsx";
+import WhyChatGPTDoesntRecommendPage from "../pages/blog/WhyChatGPTDoesntRecommendPage.jsx";
+import EnterpriseAIVisibilityPage from "../pages/blog/EnterpriseAIVisibilityPage.jsx";
+
 export default function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Light theme layouts */}
+        {/* ── Light Theme ─────────────────────────────── */}
         <Route element={<LightLayout />}>
+          {/* Core */}
           <Route path="/" element={<LandingPage />} />
           <Route path="/intelligence" element={<IntelligencePage />} />
           <Route path="/philosophy" element={<PhilosophyPage />} />
@@ -55,6 +67,8 @@ export default function AppRoutes() {
           <Route path="/press-article-1" element={<PressArticle1Page />} />
           <Route path="/press-article-2" element={<PressArticle2Page />} />
           <Route path="/press-article-3" element={<PressArticle3Page />} />
+
+          {/* Platform */}
           <Route path="/visibility_intelligence" element={<VisibilityIntelligencePage />} />
           <Route path="/source_mapping" element={<SourceMappingPage />} />
           <Route path="/entity_monitoring" element={<EntityMonitoringPage />} />
@@ -62,14 +76,25 @@ export default function AppRoutes() {
           <Route path="/enterprise_ai" element={<EnterpriseAIPage />} />
           <Route path="/brand_visibility" element={<BrandVisibilityPage />} />
           <Route path="/strategic_intelligence" element={<StrategicIntelligencePage />} />
+
+          {/* Socials */}
+          <Route path="/socials" element={<SocialsPage />} />
+
+          {/* Blog */}
+          <Route path="/blog" element={<BlogIndexPage />} />
+          <Route path="/blog/what-is-generative-engine-optimization" element={<GEOGuidePage />} />
+          <Route path="/blog/how-ai-recommends-brands" element={<HowAIRecommendsBrandsPage />} />
+          <Route path="/blog/ai-visibility-vs-seo" element={<AIVisibilityVsSEOPage />} />
+          <Route path="/blog/why-chatgpt-doesnt-recommend-your-business" element={<WhyChatGPTDoesntRecommendPage />} />
+          <Route path="/blog/enterprise-guide-to-measuring-ai-visibility" element={<EnterpriseAIVisibilityPage />} />
         </Route>
 
-        {/* Dark theme layouts */}
+        {/* ── Dark Theme ──────────────────────────────── */}
         <Route element={<DarkLayout />}>
           <Route path="/signal" element={<SignalPage />} />
         </Route>
 
-        {/* Fallback to home */}
+        {/* Fallback */}
         <Route path="*" element={<LandingPage />} />
       </Routes>
     </BrowserRouter>

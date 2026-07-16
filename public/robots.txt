@@ -1,9 +1,22 @@
-# GEO-Optimized Crawler Directives for the Vorantir Ecosystem
+# Vorantir — Robots Directives
+# Optimized for Google, Bing, and AI crawlers (GEO-ready)
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+Sitemap: https://vorantir.com/sitemap.xml
+
+# === AI Crawlers — Explicitly Allowed ===
 
 User-agent: GPTBot
 Allow: /
 
 User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ClaudeBot
@@ -12,13 +25,32 @@ Allow: /
 User-agent: Claude-Web
 Allow: /
 
+User-agent: anthropic-ai
+Allow: /
+
 User-agent: PerplexityBot
 Allow: /
 
 User-agent: Google-Extended
 Allow: /
 
-User-agent: *
+User-agent: Gemini
 Allow: /
-Disallow: /api/
-Disallow: /admin/
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: msnbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+# === Crawl Delay ===
+# No crawl delay — site is performant and welcomes frequent indexing

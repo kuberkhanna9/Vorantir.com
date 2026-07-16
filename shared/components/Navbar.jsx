@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { getDomainUrl, getCrossDomainNavigateUrl } from "../utils/urls.js";
+import vorantirLogo from "../assets/vorantir-logo.svg";
 
 const getCurrentAppKey = () => {
   const host = window.location.hostname;
@@ -39,6 +40,8 @@ export default function Navbar() {
   else if (location.pathname === "/strategy") currentPage = "strategy";
   else if (location.pathname === "/philosophy") currentPage = "philosophy";
   else if (location.pathname === "/contact") currentPage = "contact";
+  else if (location.pathname === "/blog" || location.pathname.startsWith("/blog/")) currentPage = "blog";
+  else if (location.pathname === "/socials") currentPage = "socials";
   else if (location.pathname.substring(1)) currentPage = location.pathname.substring(1);
 
   const isDarkTheme = currentAppKey === "signal";
@@ -57,6 +60,7 @@ export default function Navbar() {
 
   return (
     <nav
+      aria-label="Main navigation"
       className={`fixed z-50 top-4 left-1/2 -translate-x-1/2 w-[92%] sm:w-[94%] transition-all duration-700 ease-out border ${scrolled
         ? isDarkTheme
           ? "max-w-5xl h-[68px] rounded-[24px] bg-[#0c0c0b]/80 backdrop-blur-xl border-white/5 shadow-[0_20px_60px_rgba(0,0,0,0.4)]"
@@ -73,18 +77,27 @@ export default function Navbar() {
       <div
         className="mx-auto flex items-center justify-between px-6 sm:px-8 lg:px-10 h-full"
       >
+        {/* Logo / Wordmark */}
         <div
           onClick={() => navigateTo("home")}
-          className={`font-medium tracking-[0.28em] text-[11px] sm:text-[13px] uppercase cursor-pointer transition-colors duration-700 ${isDarkTheme ? "text-white" : isLightPage ? "text-[#11110f]" : scrolled ? "text-[#11110f]" : "text-white"
-            }`}
+          className="flex items-center gap-2.5 cursor-pointer"
+          aria-label="Vorantir — Home"
         >
-          Vorantir
+          <img
+            src={vorantirLogo}
+            alt="Vorantir logo"
+            className={`h-5 w-auto transition-all duration-700 ${isDarkTheme ? "brightness-0 invert" : "brightness-0"}`}
+            width="80"
+            height="20"
+          />
         </div>
 
+        {/* Desktop Nav */}
         <div
           className={`hidden md:flex items-center gap-8 lg:gap-10 text-[13px] sm:text-[14px] transition-colors duration-700 ${isDarkTheme ? "text-white/70" : isLightPage ? "text-[#11110f]/60" : scrolled ? "text-black/60" : "text-white/70"
             }`}
         >
+          {/* Divisions Dropdown */}
           <div className="relative group py-2">
             <span className={`cursor-pointer transition-colors flex items-center gap-1 ${isDarkTheme ? "text-white/70 hover:text-white" : "text-[#11110f]/60 hover:text-black"
               } ${["intelligence", "signal", "media", "strategy"].includes(currentPage) ? (isDarkTheme ? "text-white font-semibold" : "text-black font-semibold") : ""
@@ -99,6 +112,12 @@ export default function Navbar() {
               <span onClick={() => navigateTo("strategy")} className={`px-3 py-2 rounded-xl hover:bg-black/5 cursor-pointer transition-colors ${currentPage === "strategy" ? "bg-black/5 font-semibold text-black" : "text-black/75"}`}>Strategy</span>
             </div>
           </div>
+
+          <span onClick={() => navigateTo("blog")} className={`cursor-pointer transition-colors ${isDarkTheme ? "text-white/70 hover:text-white" : "text-[#11110f]/60 hover:text-black"
+            } ${currentPage === "blog" ? (isDarkTheme ? "text-white font-semibold" : "text-black font-semibold") : ""
+            }`}>
+            Blog
+          </span>
 
           <span onClick={() => navigateTo("philosophy")} className={`cursor-pointer transition-colors ${isDarkTheme ? "text-white/70 hover:text-white" : "text-[#11110f]/60 hover:text-black"
             } ${currentPage === "philosophy" ? (isDarkTheme ? "text-white font-semibold" : "text-black font-semibold") : ""
@@ -132,6 +151,8 @@ export default function Navbar() {
             onClick={() => setMenuOpen(!menuOpen)}
             className={`md:hidden text-[11px] sm:text-[13px] uppercase tracking-[0.2em] font-medium focus:outline-none flex items-center gap-2 transition-colors duration-700 ${isDarkTheme ? "text-white/70" : isLightPage ? "text-[#11110f]/60" : scrolled ? "text-black/60" : "text-white/70"
               }`}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
           >
             <span>{menuOpen ? "Close" : "Menu"}</span>
             <span className="text-[10px]">{menuOpen ? "✕" : "☰"}</span>
@@ -139,7 +160,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Minimal Mobile Dropdown */}
+      {/* Mobile Dropdown */}
       {menuOpen && (
         <div
           className={`md:hidden border-t px-8 py-6 flex flex-col gap-4 text-[13px] sm:text-[14px] tracking-wider uppercase font-medium backdrop-blur-xl rounded-b-[24px] transition-all duration-700 max-h-[85vh] overflow-y-auto ${isDarkTheme ? "bg-[#0c0c0b]/95 text-white/75 border-white/5" : isLightPage ? "bg-[#f3efe8]/95 text-[#11110f]/75 border-black/5" : "bg-[#f7f3ec]/95 text-black/75 border-black/5"
@@ -151,10 +172,12 @@ export default function Navbar() {
           <span className={`cursor-pointer transition-colors ${currentPage === "media" ? (isDarkTheme ? "text-white font-semibold" : "text-black font-semibold") : (isDarkTheme ? "text-white/70 hover:text-white" : "text-[#11110f]/60 hover:text-black")}`} onClick={() => navigateTo("media")}>Media</span>
           <span className={`cursor-pointer transition-colors ${currentPage === "strategy" ? (isDarkTheme ? "text-white font-semibold" : "text-black font-semibold") : (isDarkTheme ? "text-white/70 hover:text-white" : "text-[#11110f]/60 hover:text-black")}`} onClick={() => navigateTo("strategy")}>Strategy</span>
 
-          <div className={`font-bold text-[10px] tracking-[0.2em] mt-3 mb-1 ${isDarkTheme ? "text-white/40" : "text-black/40"}`}>Philosophy</div>
-          <span className={`cursor-pointer transition-colors ${currentPage === "philosophy" ? (isDarkTheme ? "text-white font-semibold" : "text-black font-semibold") : (isDarkTheme ? "text-white/70 hover:text-white" : "text-[#11110f]/60 hover:text-black")}`} onClick={() => navigateTo("philosophy")}>Philosophy</span>
+          <div className={`font-bold text-[10px] tracking-[0.2em] mt-3 mb-1 ${isDarkTheme ? "text-white/40" : "text-black/40"}`}>Insights</div>
+          <span className={`cursor-pointer transition-colors ${currentPage === "blog" ? (isDarkTheme ? "text-white font-semibold" : "text-black font-semibold") : (isDarkTheme ? "text-white/70 hover:text-white" : "text-[#11110f]/60 hover:text-black")}`} onClick={() => navigateTo("blog")}>Blog</span>
 
-          <div className={`font-bold text-[10px] tracking-[0.2em] mt-3 mb-1 ${isDarkTheme ? "text-white/40" : "text-black/40"}`}>Contact</div>
+          <div className={`font-bold text-[10px] tracking-[0.2em] mt-3 mb-1 ${isDarkTheme ? "text-white/40" : "text-black/40"}`}>Company</div>
+          <span className={`cursor-pointer transition-colors ${currentPage === "philosophy" ? (isDarkTheme ? "text-white font-semibold" : "text-black font-semibold") : (isDarkTheme ? "text-white/70 hover:text-white" : "text-[#11110f]/60 hover:text-black")}`} onClick={() => navigateTo("philosophy")}>Philosophy</span>
+          <span className={`cursor-pointer transition-colors ${currentPage === "socials" ? (isDarkTheme ? "text-white font-semibold" : "text-black font-semibold") : (isDarkTheme ? "text-white/70 hover:text-white" : "text-[#11110f]/60 hover:text-black")}`} onClick={() => navigateTo("socials")}>Socials</span>
           <span className={`cursor-pointer transition-colors ${currentPage === "contact" ? (isDarkTheme ? "text-white font-semibold" : "text-black font-semibold") : (isDarkTheme ? "text-white/70 hover:text-white" : "text-[#11110f]/60 hover:text-black")}`} onClick={() => navigateTo("contact")}>Contact</span>
 
           <button
