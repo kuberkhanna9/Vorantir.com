@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { getDomainUrl, getCrossDomainNavigateUrl } from "../utils/urls.js";
-import vorantirLogo from "../assets/vorantir-logo.svg";
+import Logo from "./Logo.jsx";
 
 const getCurrentAppKey = () => {
   const host = window.location.hostname;
@@ -83,13 +83,7 @@ export default function Navbar() {
           className="flex items-center gap-2.5 cursor-pointer"
           aria-label="Vorantir — Home"
         >
-          <img
-            src={vorantirLogo}
-            alt="Vorantir logo"
-            className={`h-5 w-auto transition-all duration-700 ${isDarkTheme ? "brightness-0 invert" : "brightness-0"}`}
-            width="80"
-            height="20"
-          />
+          <Logo isDarkTheme={isDarkTheme} />
         </div>
 
         {/* Desktop Nav */}

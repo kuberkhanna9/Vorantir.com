@@ -121,12 +121,12 @@ export default function BlogPostLayout({ meta, toc = [], relatedPosts = [], chil
 
       {/* Content Area */}
       <section className="px-4 sm:px-6 lg:px-10 pb-24 sm:pb-36">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 xl:gap-16">
+        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12 xl:gap-16 items-start justify-center">
 
           {/* Table of Contents — Sidebar */}
           {toc.length > 0 && (
-            <aside className="hidden lg:block lg:col-span-3 relative" aria-label="Table of contents">
-              <div className="sticky top-28">
+            <aside className="hidden lg:block w-64 shrink-0 sticky top-28" aria-label="Table of contents">
+              <div>
                 <div className="text-[11px] uppercase tracking-[0.22em] text-black/35 mb-4">
                   On this page
                 </div>
@@ -167,7 +167,7 @@ export default function BlogPostLayout({ meta, toc = [], relatedPosts = [], chil
           {/* Article Body */}
           <article
             ref={articleRef}
-            className={`${toc.length > 0 ? "lg:col-span-9" : "lg:col-span-9 lg:col-start-2"} max-w-none`}
+            className="w-full max-w-[740px] flex-1 min-w-0"
           >
             <div className="prose-vorantir">
               {children}

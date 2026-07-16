@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import mossyHills from "../../mossy_hills_terrain.png";
-import vorantirLogo from "../assets/vorantir-logo.svg";
+import Logo from "./Logo.jsx";
 
 export default function Footer() {
   const location = useLocation();
@@ -117,13 +117,7 @@ export default function Footer() {
               className="mb-6 sm:mb-8 cursor-pointer"
               aria-label="Vorantir — Home"
             >
-              <img
-                src={vorantirLogo}
-                alt="Vorantir"
-                className={`h-6 w-auto transition-all duration-700 ${isDarkTheme ? "brightness-0 invert" : "brightness-0"}`}
-                width="100"
-                height="24"
-              />
+              <Logo isDarkTheme={isDarkTheme} />
             </div>
             {/* Social Icons Row */}
             <div className="flex items-center gap-3 flex-wrap">
