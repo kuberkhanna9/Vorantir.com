@@ -1,0 +1,29 @@
+/* Design Tokens for Vorantir Intelligence — The Academy of Living Reason */
+:root {
+  /* Permanent Palette */
+  --color-ivory: #FAF8F5;
+  --color-parchment: #F3EFE6;
+  --color-antique-gold: #C8A96E;
+  --color-antique-gold-dim: #A8894D;
+  --color-muted-ochre: #B58A57;
+  --color-restrained-sky: #8FA8B8;
+  --color-deep-ink: #0F1115;
+  --color-charcoal-stone: #1A1D24;
+  --color-stone-muted: #8E8A82;
+
+  /* Atmospheric Light Tokens */
+  --light-zenith: 10.5; /* 10:30 o'clock solar direction */
+  --shadow-warm-umber: rgba(35, 25, 20, 0.45);
+  --shadow-plinth-ambient: rgba(15, 17, 21, 0.35);
+
+  /* Optical Canvas Depths */
+  --z-atmosphere: 1;
+  --z-back-architecture: 10;
+  --z-mid-statuary: 20;
+  --z-proscenium-pillars: 30;
+  --z-foreground-clouds: 40;
+  --z-content: 50;
+
+  /* Viewport Clamping */
+  --stage-max-width: 2560px;
+}
