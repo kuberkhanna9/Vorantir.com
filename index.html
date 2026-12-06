@@ -11,7 +11,8 @@
 </head>
 
 <body class="min-h-screen flex flex-col bg-paper font-sans antialiased text-[#121212] selection:bg-[#121212]/20">
-  <div id="__vorantir" class="relative overflow-x-hidden">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="__vorantir" class="relative">
 
     <!-- ===================================================================
          FIXED / STICKY NAVIGATION HEADER
@@ -24,10 +25,10 @@
         <div
           class="flex flex-row items-center justify-between w-full md:w-auto md:hidden bg-[#F7F6F6] backdrop-blur-sm p-4 rounded-xl border border-hairline">
           <a href="/" class="flex items-center">
-            <img src="/images/logo.svg" alt="Vorantir Intelligence" class="h-[20px] w-auto" />
+            <img loading="lazy" decoding="async" src="/images/logo.svg" alt="Vorantir Intelligence" class="h-[20px] w-auto" />
           </a>
           <button id="mobileMenuBtn" class="p-2 relative w-10 h-10 flex items-center justify-center cursor-pointer"
-            aria-label="Toggle Menu">
+            aria-label="Open navigation" aria-controls="mobileMenu" aria-expanded="false">
             <svg id="menuIconClosed"
               class="opacity-100 rotate-0 scale-100 absolute transition-all duration-300 ease-in-out h-6 w-6 text-[#091416]"
               fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -45,7 +46,7 @@
         <nav
           class="hidden md:flex flex-row items-center p-[10px_24px] gap-[24px] bg-[#F7F6F6] rounded-[8px] border border-hairline">
           <a href="/" class="flex items-center pr-2">
-            <img src="/images/logo.svg" alt="Vorantir Intelligence" class="h-[24px] w-auto object-contain" />
+            <img loading="lazy" decoding="async" src="/images/logo.svg" alt="Vorantir Intelligence" class="h-[24px] w-auto object-contain" />
           </a>
           <a href="#reckoning" class="flex flex-row items-center cursor-pointer">
             <span
@@ -109,7 +110,7 @@
     </header>
 
     <!-- Main Content Container -->
-    <main class="flex-grow">
+    <main id="main-content" class="flex-grow">
 
       <!-- ===================================================================
            SECTION 01: THE HERO (Approved Visual Baseline — Preserved)
@@ -180,14 +181,14 @@
           </div>
 
           <!-- Scroll Indicator -->
-          <div id="scrollIndicator" class="flex flex-col items-center gap-[8px] mt-[28px] md:mt-[36px] lg:mt-[42px]"
+          <a id="scrollIndicator" href="#reckoning" aria-label="Explore the industry reckoning" class="flex flex-col items-center gap-[8px] mt-[28px] md:mt-[36px] lg:mt-[42px]"
             style="opacity:0;">
             <span class="font-sans text-[11px] tracking-[0.08em] uppercase text-[#A8A8A8] select-none"> please scroll
               down
             </span>
-            <img src="/images/hero/arrow.webp" alt="Scroll down" class="w-[26px] h-auto object-contain"
+            <img loading="lazy" decoding="async" src="/images/hero/arrow.webp" alt="Scroll down" class="w-[26px] h-auto object-contain"
               draggable="false" />
-          </div>
+          </a>
 
         </div>
 
@@ -217,7 +218,7 @@
             <!-- Integrated Architectural Engraving Plate -->
             <div class="forensics-left-plate">
               <div class="forensics-plate-card">
-                <img src="/images/interior/grand_portico_interior.jpg"
+                <img loading="lazy" decoding="async" src="/images/interior/grand_portico_interior.jpg"
                   alt="The Architectural Treatise of Generative Reason" class="forensics-plate-img" draggable="false" />
                 <div class="forensics-plate-caption">
                   <span>PLATE 02.1 — FORENSIC ARCHIVE</span>
@@ -508,8 +509,9 @@
 
           </div>
 
-          <!-- THE UNANSWERED INQUIRY (Full-Screen Viewport Overlay inside #reckoning) -->
-          <div id="unansweredOverlay" class="unanswered-overlay-stage" aria-hidden="true">
+        </div>
+          <!-- Editorial transition, kept in the normal reading flow. -->
+          <div id="unansweredOverlay" class="unanswered-overlay-stage">
             <div class="unanswered-container">
               <div class="unanswered-eyebrow-wrap">
                 <span class="unanswered-eyebrow-line"></span>
@@ -533,408 +535,49 @@
             </div>
           </div>
 
-        </div>
-
       </section>
 
       <!-- ===================================================================
            SECTION 03: THE CORE REALITY → THE INVESTIGATION REVEAL
            =================================================================== -->
+
       <section id="actual-problem" class="reality-stage-wrapper">
-
-        <!-- PART 1: THE CORE REALITY PROGRESSIVE FRAMEWORK -->
-        <div id="realityPinSection" class="reality-framework-pin">
-          <div class="container-editorial">
-            <!-- Master Viewport Arena: Pinned for seamless in-place transformation -->
-            <div id="realityMasterStage" class="reality-master-stage">
-
-              <!-- 1. Opening: The Statement -->
+        <div class="container-editorial">
+          <div id="realityMasterStage" class="reality-master-stage">
+            <div id="realityPinSection" class="reality-framework-pin">
               <div class="reality-header-block">
-                <span class="text-eyebrow text-[#8C8C8C] mb-4">
-                  THE CORE REALITY
-                </span>
-                <h2 id="realityHeadline" class="reality-lead-headline">
-                  Being mentioned isn't the same as being understood.
-                </h2>
-                <!-- Scroll 1 — Supporting statement appears -->
-                <p id="realitySupport" class="reality-support-statement">
-                  A business appearing in an AI-generated answer does not automatically mean it is accurately
-                  represented, recommended for the right reasons or supported by reliable sources.
-                </p>
+                <span class="text-eyebrow accent-gold">The core reality</span>
+                <h2 id="realityHeadline" class="reality-lead-headline">Being mentioned isn't the same as <em>being understood.</em></h2>
+                <p id="realitySupport" class="reality-support-statement">A business appearing in an AI-generated answer does not automatically mean it is accurately represented, recommended for the right reasons or supported by reliable sources.</p>
               </div>
-              <!-- STAGE 1: THE CORE REALITY PROGRESSIVE FRAMEWORK -->
-              <div id="realityPinSection" class="reality-framework-pin">
-                <div class="container-editorial">
-
-                  <!-- Three Progressive Concepts Framework (Scroll 2, 3, 4) -->
-                  <div id="realityColumns" class="reality-columns-grid">
-
-                    <!-- Scroll 2: Presence -->
-                    <div id="conceptPresence" class="reality-col-card">
-                      <div class="reality-col-meta">
-                        <span class="reality-col-num">01</span>
-                        <span class="text-eyebrow text-[#8C8C8C]">INCIDENCE</span>
-                      </div>
-                      <h3 class="reality-col-title">
-                        PRESENCE
-                      </h3>
-                      <p class="reality-col-question">
-                        Does the business appear in relevant AI-generated answers?
-                        <!-- 1. Opening: The Statement -->
-                      <div class="reality-header-block">
-                        <span class="text-eyebrow text-[#8C8C8C] mb-4">
-                          THE CORE REALITY
-                        </span>
-                        <h2 id="realityHeadline" class="reality-lead-headline">
-                          Being mentioned isn't the same as being understood.
-                        </h2>
-                        <!-- Scroll 1 — Supporting statement appears -->
-                        <p id="realitySupport" class="reality-support-statement">
-                          A business appearing in an AI-generated answer does not automatically mean it is accurately
-                          represented, recommended for the right reasons or supported by reliable sources.
-                        </p>
-                        <p class="reality-col-desc">
-                          Measuring mere incidence is table stakes. We measure coverage across multi-turn queries,
-                          varied prompts, and commercial search journeys to identify where you exist and where you are
-                          omitted completely.
-                        </p>
-                      </div>
-
-                      <!-- Scroll 3: Representation -->
-                      <div id="conceptRepresentation" class="reality-col-card">
-                        <div class="reality-col-meta">
-                          <span class="reality-col-num">02</span>
-                          <span class="text-eyebrow text-[#8C8C8C]">CONTEXT</span>
-                          <!-- Three Progressive Concepts Framework (Scroll 2, 3, 4) -->
-                          <div id="realityColumns" class="reality-columns-grid">
-
-                            <!-- Scroll 2: Presence -->
-                            <div id="conceptPresence" class="reality-col-card">
-                              <div class="reality-col-meta">
-                                <span class="reality-col-num">01</span>
-                                <span class="text-eyebrow text-[#8C8C8C]">INCIDENCE</span>
-                              </div>
-                              <h3 class="reality-col-title">
-                                PRESENCE
-                              </h3>
-                              <p class="reality-col-question">
-                                Does the business appear in relevant AI-generated answers?
-                              </p>
-                              <p class="reality-col-desc">
-                                Measuring mere incidence is table stakes. We measure coverage across multi-turn queries,
-                                varied prompts, and commercial search journeys to identify where you exist and where you
-                                are omitted completely.
-                              </p>
-                            </div>
-                            <h3 class="reality-col-title">
-                              REPRESENTATION
-                            </h3>
-                            <p class="reality-col-question">
-                              What is the system actually saying about the business?
-                            </p>
-                            <p class="reality-col-desc">
-                              Context determines reputation. An AI system may mention you while misclassifying your
-                              offerings, recommending you for the wrong tier, or positioning your direct competitor as
-                              the superior option.
-                            </p>
-                          </div>
-
-                          <!-- Scroll 4: Evidence -->
-                          <div id="conceptEvidence" class="reality-col-card">
-                            <div class="reality-col-meta">
-                              <span class="reality-col-num">03</span>
-                              <span class="text-eyebrow text-[#8C8C8C]">PROVENANCE</span>
-                              <!-- Scroll 3: Representation -->
-                              <div id="conceptRepresentation" class="reality-col-card">
-                                <div class="reality-col-meta">
-                                  <span class="reality-col-num">02</span>
-                                  <span class="text-eyebrow text-[#8C8C8C]">CONTEXT</span>
-                                </div>
-                                <h3 class="reality-col-title">
-                                  REPRESENTATION
-                                </h3>
-                                <p class="reality-col-question">
-                                  What is the system actually saying about the business?
-                                </p>
-                                <p class="reality-col-desc">
-                                  Context determines reputation. An AI system may mention you while misclassifying your
-                                  offerings, recommending you for the wrong tier, or positioning your direct competitor
-                                  as the superior option.
-                                </p>
-                              </div>
-                              <h3 class="reality-col-title">
-                                EVIDENCE
-                              </h3>
-                              <p class="reality-col-question">
-                                Which sources, references and information are informing that representation?
-                              </p>
-                              <p class="reality-col-desc">
-                                AI answers do not emerge in a vacuum. Models synthesize responses from specific training
-                                data, real-time web retrieval, citations, and authority graphs. Without knowing the
-                                evidence, you are flying blind.
-                              </p>
-
-                              <!-- Scroll 4: Evidence -->
-                              <div id="conceptEvidence" class="reality-col-card">
-                                <div class="reality-col-meta">
-                                  <span class="reality-col-num">03</span>
-                                  <span class="text-eyebrow text-[#8C8C8C]">PROVENANCE</span>
-                                </div>
-                                <h3 class="reality-col-title">
-                                  EVIDENCE
-                                </h3>
-                                <p class="reality-col-question">
-                                  Which sources, references and information are informing that representation?
-                                </p>
-                                <p class="reality-col-desc">
-                                  AI answers do not emerge in a vacuum. Models synthesize responses from specific
-                                  training data, real-time web retrieval, citations, and authority graphs. Without
-                                  knowing the evidence, you are flying blind.
-                                </p>
-                              </div>
-
-                            </div>
-
-                          </div>
-
-                        </div>
-                      </div>
-
-                      <!-- PART 2: THE CINEMATIC TAKEOVER (THE ANSWER IS ONLY THE SURFACE) -->
-                      <div id="cinematicTakeover" class="takeover-viewport-stage">
-                        <div class="evidence-map-board">
-                          <!-- STAGE 2: THE ANIMATED INTELLIGENCE GRAPH TAKEOVER (In-Place Overlay) -->
-                          <div id="cinematicTakeover" class="takeover-viewport-stage" aria-hidden="true">
-                            <div class="evidence-map-board">
-
-                              <!-- SVG Forensic Network Wiring -->
-                              <svg id="evidenceSvg" class="evidence-svg-canvas" viewBox="0 0 1120 600" fill="none">
-                                <!-- Line to Node 1: Business Information (Top Left) -->
-                                <path id="forensicLine1" class="forensic-line"
-                                  d="M 380 270 C 320 220, 220 180, 150 140" />
-                                <!-- Line to Node 2: Third-Party Sources (Top Right) -->
-                                <path id="forensicLine2" class="forensic-line"
-                                  d="M 680 270 C 760 220, 860 170, 950 130" />
-                                <!-- Line to Node 3: Competitor References (Bottom Left) -->
-                                <path id="forensicLine3" class="forensic-line"
-                                  d="M 380 340 C 300 400, 220 460, 160 500" />
-                                <!-- Line to Node 4: Positioning & Context (Bottom Right) -->
-                                <path id="forensicLine4" class="forensic-line"
-                                  d="M 660 340 C 740 410, 840 460, 940 490" />
-                                <!-- Line to Node 5: Retrieved Information (Bottom Center) -->
-                                <path id="forensicLine5" class="forensic-line"
-                                  d="M 560 380 C 560 430, 560 470, 560 520" />
-                              </svg>
-                              <!-- SVG Forensic Network Wiring with Dynamic Animated Flow Particles -->
-                              <svg id="evidenceSvg" class="evidence-svg-canvas" viewBox="0 0 1120 600" fill="none">
-                                <!-- Line to Node 1: Business Information (Top Left) -->
-                                <path id="forensicLine1" class="forensic-line"
-                                  d="M 380 270 C 320 220, 220 180, 150 140" />
-                                <!-- Line to Node 2: Third-Party Sources (Top Right) -->
-                                <path id="forensicLine2" class="forensic-line"
-                                  d="M 680 270 C 760 220, 860 170, 950 130" />
-                                <!-- Line to Node 3: Competitor References (Bottom Left) -->
-                                <path id="forensicLine3" class="forensic-line"
-                                  d="M 380 340 C 300 400, 220 460, 160 500" />
-                                <!-- Line to Node 4: Positioning & Context (Bottom Right) -->
-                                <path id="forensicLine4" class="forensic-line"
-                                  d="M 660 340 C 740 410, 840 460, 940 490" />
-                                <!-- Line to Node 5: Retrieved Information (Bottom Center) -->
-                                <path id="forensicLine5" class="forensic-line"
-                                  d="M 560 380 C 560 430, 560 470, 560 520" />
-
-                                <!-- Scene A & B: The Surface AI Answer (Deconstructed) -->
-                                <div id="surfaceAnswerBox" class="surface-answer-card">
-                                  <div class="surface-answer-badge">
-                                    <span class="surface-dot"></span>
-                                    <span>SYNTHETIC SEARCH OUTPUT / SURFACE LAYER</span>
-                                  </div>
-                                  <p class="surface-sentence-text">
-                                    "Based on the available information, <span id="fragment1"
-                                      class="highlight-fragment">[Business A]</span> is a leading enterprise choice for
-                                    generative intelligence, frequently evaluated alongside <span id="fragment3"
-                                      class="highlight-fragment">[Competitor X]</span> and supported by <span
-                                      id="fragment2" class="highlight-fragment">recent industry analysis</span>."
-                                  </p>
-                                </div>
-                                <!-- Flowing Particles along connectors -->
-                                <circle id="flowParticle1" class="flow-particle" r="3.5" fill="#9E814D" />
-                                <circle id="flowParticle2" class="flow-particle" r="3.5" fill="#9E814D" />
-                                <circle id="flowParticle3" class="flow-particle" r="3.5" fill="#9E814D" />
-                                <circle id="flowParticle4" class="flow-particle" r="3.5" fill="#9E814D" />
-                                <circle id="flowParticle5" class="flow-particle" r="3.5" fill="#9E814D" />
-                              </svg>
-
-                              <!-- Scene C & D: Five Forensic Evidence Nodes -->
-                              <div id="evidenceNodes" class="evidence-nodes-layout">
-
-                                <!-- Node 1: Business Information -->
-                                <div id="node1" class="evidence-node-plate" style="top: 8%; left: 2%;">
-                                  <div class="node-header">
-                                    <span class="node-tag">ENTITY ATLAS</span>
-                                    <span class="node-index">01</span>
-                                    <!-- Central Node: Synthetic Search Output / Surface Layer -->
-                                    <div id="surfaceAnswerBox" class="surface-answer-card">
-                                      <div class="surface-answer-badge">
-                                        <span class="surface-dot"></span>
-                                        <span>SYNTHETIC SEARCH OUTPUT / SURFACE LAYER</span>
-                                      </div>
-                                      <h4 class="node-title">BUSINESS INFORMATION</h4>
-                                      <p class="node-body">
-                                        Canonical corpus, official domain entities, structured schema definitions, and
-                                        verified corporate disclosures.
-                                      <p class="surface-sentence-text">
-                                        "Based on the available information, <span id="fragment1"
-                                          class="highlight-fragment">[Business A]</span> is a leading enterprise choice
-                                        for generative intelligence, frequently evaluated alongside <span id="fragment3"
-                                          class="highlight-fragment">[Competitor X]</span> and supported by <span
-                                          id="fragment2" class="highlight-fragment">recent industry analysis</span>."
-                                      </p>
-                                      <div class="surface-pulse-glow" aria-hidden="true"></div>
-                                    </div>
-
-                                    <!-- Node 2: Third-Party Sources -->
-                                    <div id="node2" class="evidence-node-plate" style="top: 6%; right: 2%;">
-                                      <div class="node-header">
-                                        <span class="node-tag">PROVENANCE</span>
-                                        <span class="node-index">02</span>
-                                        <!-- Five Connected Intelligence Nodes -->
-                                        <div id="evidenceNodes" class="evidence-nodes-layout">
-
-                                          <!-- Node 1: Business Information -->
-                                          <div id="node1" class="evidence-node-plate node-desktop-1">
-                                            <div class="node-header">
-                                              <span class="node-tag">ENTITY ATLAS</span>
-                                              <span class="node-index">01</span>
-                                            </div>
-                                            <h4 class="node-title">BUSINESS INFORMATION</h4>
-                                            <p class="node-body">
-                                              Canonical corpus, official domain entities, structured schema definitions,
-                                              and verified corporate disclosures.
-                                            </p>
-                                            <div class="node-activity-ping"></div>
-                                          </div>
-                                          <h4 class="node-title">THIRD-PARTY SOURCES</h4>
-                                          <p class="node-body">
-                                            Trade registries, press coverage, technical documentation, analyst indices,
-                                            and regional publications.
-                                          </p>
-                                        </div>
-
-                                        <!-- Node 3: Competitor References -->
-                                        <div id="node3" class="evidence-node-plate" style="bottom: 8%; left: 3%;">
-                                          <div class="node-header">
-                                            <span class="node-tag">CO-OCCURRENCE</span>
-                                            <span class="node-index">03</span>
-                                            <!-- Node 2: Third-Party Sources -->
-                                            <div id="node2" class="evidence-node-plate node-desktop-2">
-                                              <div class="node-header">
-                                                <span class="node-tag">PROVENANCE</span>
-                                                <span class="node-index">02</span>
-                                              </div>
-                                              <h4 class="node-title">THIRD-PARTY SOURCES</h4>
-                                              <p class="node-body">
-                                                Trade registries, press coverage, technical documentation, analyst
-                                                indices, and regional publications.
-                                              </p>
-                                              <div class="node-activity-ping"></div>
-                                            </div>
-                                            <h4 class="node-title">COMPETITOR REFERENCES</h4>
-                                            <p class="node-body">
-                                              Category benchmark vectors, direct alternative sets, peer clustering, and
-                                              cross-recommender bias graphs.
-                                            </p>
-                                          </div>
-
-                                          <!-- Node 4: Positioning & Context -->
-                                          <div id="node4" class="evidence-node-plate" style="bottom: 8%; right: 3%;">
-                                            <div class="node-header">
-                                              <span class="node-tag">SEMANTIC WEIGHT</span>
-                                              <span class="node-index">04</span>
-                                              <!-- Node 3: Competitor References -->
-                                              <div id="node3" class="evidence-node-plate node-desktop-3">
-                                                <div class="node-header">
-                                                  <span class="node-tag">CO-OCCURRENCE</span>
-                                                  <span class="node-index">03</span>
-                                                </div>
-                                                <h4 class="node-title">COMPETITOR REFERENCES</h4>
-                                                <p class="node-body">
-                                                  Category benchmark vectors, direct alternative sets, peer clustering,
-                                                  and cross-recommender bias graphs.
-                                                </p>
-                                                <div class="node-activity-ping"></div>
-                                              </div>
-                                              <h4 class="node-title">POSITIONING &amp; CONTEXT</h4>
-                                              <p class="node-body">
-                                                Tier classifications, sentiment boundaries, commercial intent
-                                                alignments, and qualification modifiers.
-                                              </p>
-                                            </div>
-
-                                            <!-- Node 5: Retrieved Information -->
-                                            <div id="node5" class="evidence-node-plate"
-                                              style="bottom: -2%; left: 50%; transform: translateX(-50%);">
-                                              <div class="node-header">
-                                                <span class="node-tag">RAG SYNTHESIS</span>
-                                                <span class="node-index">05</span>
-                                                <!-- Node 4: Positioning & Context -->
-                                                <div id="node4" class="evidence-node-plate node-desktop-4">
-                                                  <div class="node-header">
-                                                    <span class="node-tag">SEMANTIC WEIGHT</span>
-                                                    <span class="node-index">04</span>
-                                                  </div>
-                                                  <h4 class="node-title">POSITIONING &amp; CONTEXT</h4>
-                                                  <p class="node-body">
-                                                    Tier classifications, sentiment boundaries, commercial intent
-                                                    alignments, and qualification modifiers.
-                                                  </p>
-                                                  <div class="node-activity-ping"></div>
-                                                </div>
-                                                <h4 class="node-title">RETRIEVED INFORMATION</h4>
-                                                <p class="node-body">
-                                                  Live web citations, parametric memory weights, and grounded inference
-                                                  retrieval passages.
-                                                </p>
-
-                                                <!-- Node 5: Retrieved Information -->
-                                                <div id="node5" class="evidence-node-plate node-desktop-5">
-                                                  <div class="node-header">
-                                                    <span class="node-tag">RAG SYNTHESIS</span>
-                                                    <span class="node-index">05</span>
-                                                  </div>
-                                                  <h4 class="node-title">RETRIEVED INFORMATION</h4>
-                                                  <p class="node-body">
-                                                    Live web citations, parametric memory weights, and grounded
-                                                    inference retrieval passages.
-                                                  </p>
-                                                  <div class="node-activity-ping"></div>
-                                                </div>
-
-                                              </div>
-
-                                            </div>
-                                          </div>
-
-                                        </div>
-                                      </div>
-
-                                      <!-- PART 3: THE FINAL TYPOGRAPHIC STATEMENT (BRIDGE INTO PLATFORM & SERVICE) -->
-                                      <div id="investigationBridge" class="investigation-final-bridge">
-                                        <span class="bridge-lead-tag">
-                                          THE DIFFERENCE IS THE INVESTIGATION.
-                                        </span>
-                                        <h3 class="bridge-headline-statement">
-                                          We don't stop at what AI says.<br class="hidden sm:inline" />
-                                          <span class="italic font-normal">We investigate why.</span>
-                                        </h3>
-                                        <p class="bridge-sub-statement">
-                                          The foundation for verifiable generative optimization.
-                                        </p>
-                                      </div>
-
+              <div id="realityColumns" class="reality-columns-grid">
+                <article id="conceptPresence" class="reality-col-card"><div class="reality-col-meta"><span class="reality-col-num">01</span><span class="text-eyebrow text-[#737373]">Incidence</span></div><h3 class="reality-col-title">Presence</h3><p class="reality-col-question">Does the business appear in relevant AI-generated answers?</p><p class="reality-col-desc">We examine coverage across varied prompts, multi-turn queries and commercial search journeys to identify where you appear — and where you are omitted.</p></article>
+<article id="conceptRepresentation" class="reality-col-card"><div class="reality-col-meta"><span class="reality-col-num">02</span><span class="text-eyebrow text-[#737373]">Context</span></div><h3 class="reality-col-title">Representation</h3><p class="reality-col-question">What is the system actually saying about the business?</p><p class="reality-col-desc">A mention can still misclassify your offering, recommend you for the wrong reasons or position a competitor as the stronger option. Context determines reputation.</p></article>
+<article id="conceptEvidence" class="reality-col-card"><div class="reality-col-meta"><span class="reality-col-num">03</span><span class="text-eyebrow text-[#737373]">Provenance</span></div><h3 class="reality-col-title">Evidence</h3><p class="reality-col-question">Which sources are informing that representation?</p><p class="reality-col-desc">We trace citations, retrieved information and authority signals to understand the evidence behind an answer. Without that context, a visibility score is only a surface measure.</p></article>
+              </div>
+            </div>
+            <div id="cinematicTakeover" class="takeover-viewport-stage" aria-labelledby="evidenceHeading">
+              <div class="evidence-intro"><span class="text-eyebrow accent-gold">Follow the evidence</span><h3 id="evidenceHeading" class="text-section-title font-editorial">The answer is only <em>the surface.</em></h3><p class="text-editorial-detail">One answer. Multiple influences. A clearer picture of why you appear.</p></div>
+              <div class="evidence-map-board">
+                <svg class="evidence-svg-canvas" viewBox="0 0 1120 600" fill="none" aria-hidden="true">
+                  <path id="forensicLine1" class="forensic-line" d="M 400 270 Q 260 270 160 90"/><path id="forensicLine2" class="forensic-line" d="M 720 270 Q 860 270 960 90"/><path id="forensicLine3" class="forensic-line" d="M 400 320 Q 260 320 160 475"/><path id="forensicLine4" class="forensic-line" d="M 720 320 Q 860 320 960 475"/><path id="forensicLine5" class="forensic-line" d="M 560 340 L 560 540"/>
+                </svg>
+                <div id="surfaceAnswerBox" class="surface-answer-card"><span class="surface-answer-badge"><span class="surface-dot"></span>Illustrative AI-generated answer</span><p class="surface-sentence-text">“Based on the available information, <span class="highlight-fragment active-1">your business</span> is a recognised provider, frequently evaluated alongside <span class="highlight-fragment active-3">established alternatives</span> and informed by <span class="highlight-fragment active-2">recent industry analysis</span>.”</p></div>
+                <div id="evidenceNodes" class="evidence-nodes-layout">
+                  <article id="node1" class="evidence-node-plate node-desktop-1"><div class="node-header"><span class="node-tag">Entity atlas</span><span class="node-index">01</span></div><h4 class="node-title">Business information</h4><p class="node-body">Official domains, structured data and verified corporate disclosures.</p></article>
+<article id="node2" class="evidence-node-plate node-desktop-2"><div class="node-header"><span class="node-tag">Provenance</span><span class="node-index">02</span></div><h4 class="node-title">Third-party sources</h4><p class="node-body">Press coverage, technical documentation and regional publications.</p></article>
+<article id="node3" class="evidence-node-plate node-desktop-3"><div class="node-header"><span class="node-tag">Co-occurrence</span><span class="node-index">03</span></div><h4 class="node-title">Competitor references</h4><p class="node-body">Alternative sets, category comparisons and recurring peer associations.</p></article>
+<article id="node4" class="evidence-node-plate node-desktop-4"><div class="node-header"><span class="node-tag">Semantic weight</span><span class="node-index">04</span></div><h4 class="node-title">Positioning & context</h4><p class="node-body">Commercial intent, qualification, sentiment and category alignment.</p></article>
+<article id="node5" class="evidence-node-plate node-desktop-5"><div class="node-header"><span class="node-tag">Retrieval</span><span class="node-index">05</span></div><h4 class="node-title">Retrieved information</h4><p class="node-body">The citations and source material used to compose an answer.</p></article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="investigationBridge" class="investigation-final-bridge"><span class="bridge-lead-tag">The difference is the investigation.</span><h3 class="bridge-headline-statement">We don't stop at what AI says.<br/><em>We investigate why.</em></h3><p class="bridge-sub-statement">The foundation for verifiable generative optimization.</p><a href="#platform" class="editorial-text-link">Explore the platform <span aria-hidden="true">↗</span></a></div>
       </section>
 
-      <!-- ===================================================================
+            <!-- ===================================================================
            SECTION 04: VORANTIR INTELLIGENCE PLATFORM (Separate Visual & Capabilities)
            =================================================================== -->
       <section id="platform" class="w-full bg-paper section-spacious hairline-t">
@@ -968,7 +611,7 @@
           <!-- Separate Visual Composition for Illustration -->
           <div
             class="w-full max-w-[960px] mx-auto overflow-hidden border border-hairline rounded-xl bg-white p-3 md:p-4 shadow-sm">
-            <img src="/images/interior/allegorical_treatise.webp" alt="The Architectural Treatise of Generative Reason"
+            <img loading="lazy" decoding="async" src="/images/interior/allegorical_treatise.webp" alt="The Architectural Treatise of Generative Reason"
               class="w-full h-auto object-cover rounded" draggable="false" />
             <div class="pt-4 px-2 flex justify-between items-center text-[11px] font-sans text-[#737373]">
               <span>FIG 4.1 — NEURAL RETRIEVAL TOPOLOGY &amp; CORPUS ATLAS</span>
@@ -1082,7 +725,7 @@
           <!-- Restrained Illustration Plate (Separated, Not Behind Dense Text) -->
           <div class="w-full max-w-[880px] overflow-hidden border border-hairline rounded-xl bg-paper p-3 shadow-sm">
             <div class="h-[180px] md:h-[220px] w-full overflow-hidden rounded relative">
-              <img src="/images/work/works_bg.webp" alt="The Investigative Cycle"
+              <img loading="lazy" decoding="async" src="/images/work/works_bg.webp" alt="The Investigative Cycle"
                 class="w-full h-full object-cover object-center" draggable="false" />
             </div>
             <div class="pt-3 px-2 flex justify-between items-center text-[11px] font-sans text-[#737373]">
@@ -1472,7 +1115,7 @@
             <!-- Left Column: Engraved Cartographic Visual Anchor -->
             <div class="lg:col-span-5 flex flex-col gap-6">
               <div class="overflow-hidden border border-hairline rounded-xl bg-white p-3 shadow-sm">
-                <img src="/images/interior/grand_portico_interior.jpg" alt="Cartographic and Architectural Perspective"
+                <img loading="lazy" decoding="async" src="/images/interior/grand_portico_interior.jpg" alt="Cartographic and Architectural Perspective"
                   class="w-full h-auto object-cover rounded" draggable="false" />
                 <div class="pt-3 px-1 flex justify-between items-center text-[11px] font-sans text-[#737373]">
                   <span>FIG 8.1 — GCC GENERATIVE ADOPTION VECTOR</span>
@@ -1566,9 +1209,9 @@
 
         <!-- Flanking Atmospheric Cloud Backdrop (Approved Reference Baseline) -->
         <div class="absolute inset-0 top-0 left-0 w-full h-full pointer-events-none select-none z-0 overflow-hidden">
-          <img src="/images/cta/left_cloud.webp" alt=""
+          <img loading="lazy" decoding="async" src="/images/cta/left_cloud.webp" alt=""
             class="absolute right-1/2 md:right-auto md:left-[-10%] bottom-0 w-[85%] sm:w-[70%] md:w-[45%] max-w-[600px] h-auto max-h-[80%] md:max-h-full object-contain object-right-bottom md:object-left-bottom opacity-85" />
-          <img src="/images/cta/right_cloud.webp" alt=""
+          <img loading="lazy" decoding="async" src="/images/cta/right_cloud.webp" alt=""
             class="absolute left-1/2 md:left-auto md:right-[-10%] bottom-0 w-[85%] sm:w-[70%] md:w-[45%] max-w-[600px] h-auto max-h-[80%] md:max-h-full object-contain object-left-bottom md:object-right-bottom opacity-85" />
         </div>
 
@@ -1593,7 +1236,7 @@
                   <label for="fullName" class="text-eyebrow text-[#121212]">
                     Full Name <span class="text-red-500">*</span>
                   </label>
-                  <input type="text" id="fullName" name="fullName" required placeholder="Your full name"
+                  <input type="text" autocomplete="name" id="fullName" name="fullName" required placeholder="Your full name"
                     class="w-full px-4 py-3.5 bg-paper border border-hairline rounded-lg font-sans text-[14px] text-[#121212] focus:outline-none focus:border-[#121212] transition-colors" />
                 </div>
 
@@ -1601,7 +1244,7 @@
                   <label for="email" class="text-eyebrow text-[#121212]">
                     Enterprise Email <span class="text-red-500">*</span>
                   </label>
-                  <input type="email" id="email" name="email" required placeholder="name@company.com"
+                  <input type="email" autocomplete="email" id="email" name="email" required placeholder="name@company.com"
                     class="w-full px-4 py-3.5 bg-paper border border-hairline rounded-lg font-sans text-[14px] text-[#121212] focus:outline-none focus:border-[#121212] transition-colors" />
                 </div>
               </div>
@@ -1612,7 +1255,7 @@
                   <label for="organisation" class="text-eyebrow text-[#121212]">
                     Organisation <span class="text-red-500">*</span>
                   </label>
-                  <input type="text" id="organisation" name="organisation" required placeholder="Organization name"
+                  <input type="text" autocomplete="organization" id="organisation" name="organisation" required placeholder="Organization name"
                     class="w-full px-4 py-3.5 bg-paper border border-hairline rounded-lg font-sans text-[14px] text-[#121212] focus:outline-none focus:border-[#121212] transition-colors" />
                 </div>
 
@@ -1677,7 +1320,7 @@
               </button>
 
               <!-- Status Feedback -->
-              <div id="formStatus" class="hidden p-4 rounded-lg font-sans text-[13px] text-center leading-relaxed">
+              <div id="formStatus" role="status" aria-live="polite" class="hidden p-4 rounded-lg font-sans text-[13px] text-center leading-relaxed">
               </div>
 
             </form>
@@ -1702,7 +1345,7 @@
 
       <!-- Nocturnal Fresco Background (Natural Depth without Void) -->
       <div class="absolute inset-0 top-0 left-0 w-full h-full pointer-events-none select-none z-0 overflow-hidden">
-        <img src="/images/footer/footer_bg.webp" alt=""
+        <img loading="lazy" decoding="async" src="/images/footer/footer_bg.webp" alt=""
           class="absolute bottom-0 left-0 w-full h-full object-cover opacity-60" />
       </div>
 
@@ -1728,7 +1371,7 @@
           class="flex flex-col md:flex-row items-center justify-between w-full mt-14 gap-6 bg-[#181818]/95 border border-white/10 px-8 py-5 rounded-xl shadow-2xl z-20">
 
           <div class="flex items-center justify-center md:justify-start w-full md:w-36">
-            <img src="/images/logo_white.svg" alt="Vorantir Logo" class="h-6 md:h-7 object-contain" />
+            <img loading="lazy" decoding="async" src="/images/logo_white.svg" alt="Vorantir Logo" class="h-6 md:h-7 object-contain" />
           </div>
 
           <div

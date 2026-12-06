@@ -3,6 +3,8 @@
 @import './forensics_redesign.css';
 @import './section3_redesign.css';
 
+@tailwind utilities;
+
 :root {
   --color-primary: #121212;
   --color-muted: #737373;
