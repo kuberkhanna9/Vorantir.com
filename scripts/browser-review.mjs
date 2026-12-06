@@ -55,8 +55,9 @@ for (const width of [320, 390, 768, 1024, 1440]) {
 const page=await browser.newPage({viewport:{width:1440,height:900}});
 await page.goto('http://127.0.0.1:3000',{waitUntil:'networkidle'});
 await page.setViewportSize({width:390,height:844});await page.waitForTimeout(800);
-assert.equal(await page.locator('.pin-spacer').count(),0);
+assert.equal(await page.locator('.story-cinematic').count(),0);
 await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(200);
+assert.equal(await page.locator('.pin-spacer').count(),0);
 assert.equal(await page.locator('#heroTitle').evaluate(e=>getComputedStyle(e).opacity),'1');
 assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('lenis')),false);
 assert.deepEqual(errors,[]);

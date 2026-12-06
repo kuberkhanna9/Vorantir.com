@@ -1,8 +1,10 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { createScrollStory } from './scroll-story';
 import './styles/main.css';
 import './styles/experience.css';
+import './styles/scroll-story.css';
 
 gsap.registerPlugin(ScrollTrigger);
 gsap.ticker.lagSmoothing(0);
@@ -33,10 +35,11 @@ window.matchMedia('(min-width: 1280px)').addEventListener('change', () => closeM
 header.classList.remove('opacity-0', '-translate-y-4');
 
 // Breakpoint contexts revert transforms and release scroll handlers on resize.
-// Reading content stays in document flow, including the evidence map.
+// Each breakpoint owns its pins and timelines so resizing restores clean layout.
 const media = gsap.matchMedia();
-media.add({ desktop: '(min-width: 1024px) and (min-height: 700px) and (pointer: fine)', reduced: '(prefers-reduced-motion: reduce)', all: 'all' }, context => {
-  const { desktop, reduced } = context.conditions!;
+media.add({ desktop: '(min-width: 1024px) and (min-height: 700px) and (pointer: fine)', cinematic: '(min-width: 1024px) and (min-height: 780px)', reduced: '(prefers-reduced-motion: reduce)', all: 'all' }, context => {
+  const { desktop, cinematic, reduced } = context.conditions!;
+  let releaseStory: (() => void) | undefined;
   let tick: ((time: number) => void) | undefined;
   if (desktop && !reduced) {
     const smooth = new Lenis({ lerp: 0.12, smoothWheel: true });
@@ -53,22 +56,19 @@ media.add({ desktop: '(min-width: 1024px) and (min-height: 700px) and (pointer: 
     gsap.timeline({ defaults: { ease: 'power2.out' } })
       .fromTo(heroLayers, { opacity: 0 }, { opacity: 1, duration: 1, stagger: 0.05 }, 0)
       .fromTo(heroText, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.75, stagger: 0.13 }, 0.25);
-    if (desktop) heroLayers.forEach((layer, i) => gsap.to(layer, {
-      y: i < 4 ? 55 : -20, ease: 'none', scrollTrigger: {
+    heroLayers.forEach((layer, i) => gsap.to(layer, {
+      y: (i < 4 ? 55 : -20) * (desktop ? 1 : 0.4), ease: 'none', scrollTrigger: {
         trigger: '.hero-section', start: 'top top', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true,
       },
     }));
-    const selectors = ['.case-meta-header', '.case-headline', '.case-body', '.case-evidence-frame', '.case-closing-wrap', '.reality-header-block', '.reality-col-card', '.evidence-intro', '.surface-answer-card', '.evidence-node-plate', '.unanswered-overlay-stage', '#investigationBridge', '.section-spacious h2', '#platform .grid > div', '.loop-stage', '#service .grid > div', '#methodology .grid > div', '#uae-search .divide-y > div', '#inquiryForm', '#footerHeading', '#footerParagraph', '#footerNav'];
+    const selectors = ['#investigationBridge', '.section-spacious h2', '#platform .grid > div', '.loop-stage', '#service .grid > div', '#methodology .grid > div', '#uae-search .divide-y > div', '#inquiryForm', '#footerHeading', '#footerParagraph', '#footerNav'];
     gsap.utils.toArray<HTMLElement>(selectors.join(',')).forEach(element => gsap.from(element, {
       y: desktop ? 22 : 12, opacity: 0, duration: 0.65, ease: 'power2.out',
       scrollTrigger: { trigger: element, start: 'top 94%', once: true },
     }));
-    if (desktop) gsap.to('.forensic-line', {
-      strokeDashoffset: -42, repeat: -1, duration: 5, ease: 'none',
-      scrollTrigger: { trigger: '#cinematicTakeover', start: 'top bottom', end: 'bottom top', toggleActions: 'play pause resume pause' },
-    });
+    releaseStory = createScrollStory(Boolean(cinematic), header);
   }
-  return () => { if (tick) gsap.ticker.remove(tick); lenis?.destroy(); lenis = undefined; };
+  return () => { releaseStory?.(); if (tick) gsap.ticker.remove(tick); lenis?.destroy(); lenis = undefined; };
 });
 
 document.querySelectorAll<HTMLElement>('.case-panel-stage').forEach((panel, index) => {

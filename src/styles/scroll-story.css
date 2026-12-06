@@ -1,0 +1,32 @@
+/* Pin the scene and animate its children, with no full-page fixed overlays. */
+.story-question { height: var(--story-height); min-height: 0; padding-block: 32px; }
+.story-question .unanswered-container { padding-inline: 0; }
+.story-cinematic { height: var(--story-height); isolation: isolate; }
+.story-cinematic > .reality-framework-pin,
+.story-cinematic > .takeover-viewport-stage { position: absolute; inset: 0; height: 100%; width: 100%; padding: 28px 0; border: 0; }
+.story-cinematic > .reality-framework-pin { justify-content: center; }
+.story-cinematic .reality-header-block { margin-bottom: 36px; }
+.story-cinematic .reality-lead-headline { font-size: clamp(38px, 4vw, 60px); }
+.story-cinematic > .takeover-viewport-stage { display: flex; flex-direction: column; gap: 20px; }
+.story-cinematic .evidence-intro { flex: 0 0 auto; margin: 0 auto; }
+.story-cinematic .evidence-intro h3 { font-size: clamp(32px, 3.3vw, 48px); margin-block: 10px; }
+.story-cinematic .evidence-map-board { flex: 1; min-height: 0; margin: 0; }
+.story-cinematic .surface-answer-card { max-width: 44%; padding: 24px; }
+.story-cinematic .surface-sentence-text { font-size: clamp(20px, 1.8vw, 25px); }
+.story-cinematic .surface-answer-badge { font-size: 9px; letter-spacing: .13em; }
+.story-cinematic .evidence-node-plate { width: 23%; max-width: 240px; padding: 14px; }
+.story-cinematic .node-title { font-size: 18px; }
+.story-cinematic .node-body { font-size: 12px; }
+.story-cinematic .node-desktop-1, .story-cinematic .node-desktop-2 { top: 0; }
+.story-cinematic .node-desktop-3, .story-cinematic .node-desktop-4, .story-cinematic .node-desktop-5 { bottom: 0; }
+.story-particle { filter: drop-shadow(0 0 4px #9e814d); pointer-events: none; }
+.story-flow .evidence-map-board { isolation: isolate; }
+.story-flow .surface-answer-card { position: relative; top: auto; z-index: 25; }
+.story-flow .evidence-nodes-layout { padding-top: 12px; }
+.story-flow .evidence-node-plate { border-left: 2px solid #9e814d; }
+@media (max-width: 767px) {
+  .story-question .unanswered-eyebrow-wrap { gap: 10px; margin-bottom: 28px; }
+  .story-question .unanswered-eyebrow-line { width: 18px; }
+  .story-question .unanswered-headline { font-size: clamp(34px, 8vw, 50px); }
+  .story-flow .surface-answer-card { box-shadow: 0 12px 28px #50432b12; }
+}
