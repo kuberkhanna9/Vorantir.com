@@ -1228,7 +1228,11 @@
           <!-- Form Container (Approx 900px maximum width) -->
           <div
             class="w-full max-w-[900px] bg-white border border-hairline p-8 md:p-14 rounded-2xl shadow-xl mt-12 text-left">
-            <form id="inquiryForm" class="flex flex-col gap-8">
+            <form id="inquiryForm" action="/api/inquiry" method="post" class="flex flex-col gap-8">
+              <div class="inquiry-honeypot" aria-hidden="true">
+                <label for="website">Leave this field empty</label>
+                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+              </div>
 
               <!-- Two Columns: Full Name & Email -->
               <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
@@ -1236,7 +1240,7 @@
                   <label for="fullName" class="text-eyebrow text-[#121212]">
                     Full Name <span class="text-red-500">*</span>
                   </label>
-                  <input type="text" autocomplete="name" id="fullName" name="fullName" required placeholder="Your full name"
+                  <input type="text" autocomplete="name" id="fullName" name="fullName" required maxlength="120" placeholder="Your full name"
                     class="w-full px-4 py-3.5 bg-paper border border-hairline rounded-lg font-sans text-[14px] text-[#121212] focus:outline-none focus:border-[#121212] transition-colors" />
                 </div>
 
@@ -1244,7 +1248,7 @@
                   <label for="email" class="text-eyebrow text-[#121212]">
                     Enterprise Email <span class="text-red-500">*</span>
                   </label>
-                  <input type="email" autocomplete="email" id="email" name="email" required placeholder="name@company.com"
+                  <input type="email" autocomplete="email" id="email" name="email" required maxlength="254" placeholder="name@company.com"
                     class="w-full px-4 py-3.5 bg-paper border border-hairline rounded-lg font-sans text-[14px] text-[#121212] focus:outline-none focus:border-[#121212] transition-colors" />
                 </div>
               </div>
@@ -1255,7 +1259,7 @@
                   <label for="organisation" class="text-eyebrow text-[#121212]">
                     Organisation <span class="text-red-500">*</span>
                   </label>
-                  <input type="text" autocomplete="organization" id="organisation" name="organisation" required placeholder="Organization name"
+                  <input type="text" autocomplete="organization" id="organisation" name="organisation" required maxlength="200" placeholder="Organization name"
                     class="w-full px-4 py-3.5 bg-paper border border-hairline rounded-lg font-sans text-[14px] text-[#121212] focus:outline-none focus:border-[#121212] transition-colors" />
                 </div>
 
@@ -1263,7 +1267,7 @@
                   <label for="domain" class="text-eyebrow text-[#121212]">
                     Primary Domain <span class="text-red-500">*</span>
                   </label>
-                  <input type="text" id="domain" name="domain" required placeholder="company.com"
+                  <input type="text" id="domain" name="domain" required maxlength="300" autocapitalize="none" spellcheck="false" placeholder="company.com"
                     class="w-full px-4 py-3.5 bg-paper border border-hairline rounded-lg font-sans text-[14px] text-[#121212] focus:outline-none focus:border-[#121212] transition-colors" />
                 </div>
               </div>
@@ -1304,12 +1308,13 @@
                 <label for="scope" class="text-eyebrow text-[#121212]">
                   Investigation Scope &amp; Known Anomaly
                 </label>
-                <textarea id="scope" name="scope" rows="3"
+                <textarea id="scope" name="scope" rows="3" maxlength="5000"
                   placeholder="Describe the specific generative search queries, misrepresentations, or citation omissions you are encountering..."
                   class="w-full px-4 py-3.5 bg-paper border border-hairline rounded-lg font-sans text-[14px] text-[#121212] focus:outline-none focus:border-[#121212] transition-colors resize-none"></textarea>
               </div>
 
               <!-- Submit Button -->
+              <p class="inquiry-privacy-note">We’ll use your details to respond to your inquiry.</p>
               <button type="submit" id="submitBtn"
                 class="w-full py-4 bg-[#121212] text-white rounded-lg font-sans font-medium text-[15px] hover:bg-black transition-colors shadow-lg flex items-center justify-center gap-3 cursor-pointer group">
                 <span>REQUEST AN INVESTIGATION</span>
@@ -1328,8 +1333,8 @@
 
           <!-- Direct Institutional Contact -->
           <p class="font-sans text-[13px] text-[#737373] mt-10">
-            Direct institutional contact: <a href="mailto:inquire@vorantir.com"
-              class="text-[#121212] font-medium underline">inquire@vorantir.com</a>
+            Direct institutional contact: <a href="mailto:hello@vorantir.com"
+              class="text-[#121212] font-medium underline">hello@vorantir.com</a>
           </p>
 
         </div>

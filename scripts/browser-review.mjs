@@ -42,14 +42,15 @@ for (const width of [320, 390, 768, 1024, 1440]) {
   }
   await page.screenshot({path:`artifacts/full-${width}.png`,fullPage:true});
  }
+ await page.route('**/api/inquiry', route => route.fulfill({ status:200, contentType:'application/json', body:JSON.stringify({ok:true}) }));
  await page.locator('#fullName').fill('Preview tester');
  await page.locator('#email').fill('preview@example.com');
  await page.locator('#organisation').fill('<script>test</script>');
  await page.locator('#domain').fill('example.com');
  await page.locator('#submitBtn').click();
- await page.locator('#formStatus a').waitFor();
+ await page.locator('#formStatus[data-state="success"]').waitFor();
  assert.equal(await page.locator('#formStatus script').count(),0);
- assert.match(await page.locator('#formStatus').textContent(),/Nothing has been submitted/);
+ assert.match(await page.locator('#formStatus').textContent(),/has been submitted/);
  results.push({width,height,structure});await page.close();
 }
 const page=await browser.newPage({viewport:{width:1440,height:900}});

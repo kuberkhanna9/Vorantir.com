@@ -8,7 +8,8 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "check:browser": "node scripts/browser-review.mjs",
-    "check:scroll": "node scripts/scroll-animation-review.mjs"
+    "check:scroll": "node scripts/scroll-animation-review.mjs",
+    "check:form": "node --test scripts/inquiry-api.test.mjs && node scripts/inquiry-form-review.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",

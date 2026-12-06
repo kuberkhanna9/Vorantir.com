@@ -2,6 +2,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { createScrollStory } from './scroll-story';
+import { initializeInquiryForm } from './inquiry-form';
 import './styles/main.css';
 import './styles/experience.css';
 import './styles/scroll-story.css';
@@ -103,21 +104,7 @@ document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach(anchor => a
   target.focus({ preventScroll: true });
 }));
 
-const form = document.querySelector<HTMLFormElement>('#inquiryForm')!;
-const status = document.querySelector<HTMLElement>('#formStatus')!;
-form.addEventListener('submit', event => {
-  event.preventDefault(); if (!form.reportValidity()) return;
-  const data = new FormData(form);
-  const subject = `Investigation request — ${data.get('organisation')}`;
-  const body = ['fullName', 'email', 'organisation', 'domain', 'interestArea', 'scope'].map(key => `${key}: ${data.get(key) || 'Not specified'}`).join('\n');
-  status.replaceChildren();
-  const message = document.createElement('p');
-  message.textContent = 'Your inquiry is ready. Send it through your email app to complete your request. Nothing has been submitted yet.';
-  const send = document.createElement('a');
-  send.href = `mailto:inquire@vorantir.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  send.className = 'editorial-text-link'; send.textContent = 'Open email draft ↗';
-  status.append(message, send); status.classList.remove('hidden');
-});
+initializeInquiryForm();
 document.fonts.ready.then(() => ScrollTrigger.refresh());
 window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 // Lazy images have reserved aspect ratios; refreshing on every image load would
