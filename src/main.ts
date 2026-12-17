@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { createScrollStory } from './scroll-story';
 import { initializeInquiryForm } from './inquiry-form';
+import { initAnalytics } from './analytics';
 import './styles/main.css';
 import './styles/experience.css';
 import './styles/scroll-story.css';
@@ -62,7 +63,7 @@ media.add({ desktop: '(min-width: 1024px) and (min-height: 700px) and (pointer: 
         trigger: '.hero-section', start: 'top top', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true,
       },
     }));
-    const selectors = ['#investigationBridge', '.section-spacious h2', '#platform .grid > div', '.loop-stage', '#service .grid > div', '#methodology .grid > div', '#uae-search .divide-y > div', '#inquiryForm', '#footerHeading', '#footerParagraph', '#footerNav'];
+    const selectors = ['#investigationBridge', '.section-spacious h2', '#platform .grid > div', '.loop-stage', '#service .grid > div', '#methodology .grid > div', '#global-search .divide-y > div', '#inquiryForm', '#footerHeading', '#footerParagraph', '#footerNav'];
     gsap.utils.toArray<HTMLElement>(selectors.join(',')).forEach(element => gsap.from(element, {
       y: desktop ? 22 : 12, opacity: 0, duration: 0.65, ease: 'power2.out',
       scrollTrigger: { trigger: element, start: 'top 94%', once: true },
@@ -104,6 +105,7 @@ document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach(anchor => a
   target.focus({ preventScroll: true });
 }));
 
+initAnalytics();
 initializeInquiryForm();
 document.fonts.ready.then(() => ScrollTrigger.refresh());
 window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });

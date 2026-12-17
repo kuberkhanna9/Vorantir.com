@@ -92,3 +92,57 @@ test('provider rejection, malformed success and network failure never return suc
     assert(!result.includes('private') && !result.includes('secret'));
   }
 });
+
+test('persists inquiry to Supabase with UTM attribution and sends ack when enabled', async () => {
+  const calls = [];
+  const deliver = async (url, options) => {
+    calls.push({ url, ...options });
+    if (url.includes('/rest/v1/inquiries')) return new Response('', { status: 201 });
+    return Response.json({ id: 'mock-message-id' });
+  };
+  const fullEnv = {
+    ...env,
+    SUPABASE_URL: 'https://example.supabase.co',
+    SUPABASE_SERVICE_ROLE_KEY: 'service-role-key',
+    INQUIRY_SEND_ACK: 'true',
+  };
+  const attributedPayload = {
+    ...payload,
+    attribution: { utm_source: 'google', utm_medium: 'cpc', utm_campaign: 'global_ai_search' },
+  };
+  const response = await handleInquiry(request(attributedPayload), fullEnv, deliver);
+  assert.equal(response.status, 200);
+  assert.equal(calls.length, 3);
+  assert.equal(calls[0].url, 'https://example.supabase.co/rest/v1/inquiries?on_conflict=submission_id');
+  const dbRecord = JSON.parse(calls[0].body);
+  assert.equal(dbRecord.utm_source, 'google');
+  assert.equal(dbRecord.utm_campaign, 'global_ai_search');
+  assert.equal(dbRecord.status, 'new');
+  const ackEmail = JSON.parse(calls[2].body);
+  assert.deepEqual(ackEmail.to, [payload.email]);
+});
+
+test('Supabase failure aborts inquiry before email delivery', async () => {
+  const deliver = async (url) => {
+    if (url.includes('/rest/v1/inquiries')) return new Response('db error', { status: 500 });
+    throw new Error('Should not send email if DB fails');
+  };
+  const fullEnv = {
+    ...env,
+    SUPABASE_URL: 'https://example.supabase.co',
+    SUPABASE_SERVICE_ROLE_KEY: 'service-role-key',
+  };
+  const response = await handleInquiry(request(), fullEnv, deliver);
+  assert.equal(response.status, 502);
+});
+
+test('rate limits repeated requests from the same IP address', async () => {
+  const deliver = async () => Response.json({ id: 'mock' });
+  for (let i = 0; i < 5; i++) {
+    const res = await handleInquiry(request(payload, { 'x-forwarded-for': '203.0.113.42' }), env, deliver);
+    assert.equal(res.status, 200);
+  }
+  const blocked = await handleInquiry(request(payload, { 'x-forwarded-for': '203.0.113.42' }), env, deliver);
+  assert.equal(blocked.status, 429);
+  assert(blocked.headers.get('Retry-After'));
+});

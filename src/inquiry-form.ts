@@ -1,3 +1,5 @@
+import { getAttribution, trackEvent } from './analytics';
+
 export function initializeInquiryForm() {
   const form = document.querySelector<HTMLFormElement>('#inquiryForm')!;
   const status = document.querySelector<HTMLElement>('#formStatus')!;
@@ -7,6 +9,14 @@ export function initializeInquiryForm() {
   let pending = false;
   let submissionId = '';
   let previousPayload = '';
+  let formStarted = false;
+
+  const markFormStarted = () => {
+    if (formStarted) return;
+    formStarted = true;
+    trackEvent('form_start', { form_id: 'inquiryForm' });
+  };
+  form.addEventListener('focusin', markFormStarted, { once: true });
 
   const showStatus = (message: string, failed = false) => {
     status.textContent = message;
@@ -35,6 +45,7 @@ export function initializeInquiryForm() {
       previousPayload = fingerprint;
       submissionId = crypto.randomUUID();
     }
+    trackEvent('form_submit', { form_id: 'inquiryForm', interest_area: payload.interestArea });
     pending = true;
     button.disabled = true;
     buttonLabel.textContent = 'SENDING YOUR INQUIRY…';
@@ -44,7 +55,7 @@ export function initializeInquiryForm() {
     try {
       const response = await fetch('/api/inquiry', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...payload, submissionId }),
+        body: JSON.stringify({ ...payload, submissionId, attribution: getAttribution() }),
         signal: AbortSignal.timeout(20000),
       });
       const result = await response.json().catch(() => null);
@@ -52,6 +63,8 @@ export function initializeInquiryForm() {
         const message = result?.error;
         throw new Error(typeof message === 'string' ? message : 'We couldn’t submit your inquiry. Please try again or email hello@vorantir.com.');
       }
+      // Only fire confirmed lead conversion after backend confirms storage/delivery
+      trackEvent('generate_lead', { form_id: 'inquiryForm', interest_area: payload.interestArea });
       showStatus('Your inquiry has been submitted. Thank you — our team will reply to the email address you provided.');
       // Do not erase anything the visitor changed while the request was in flight.
       const current = new FormData(form);
