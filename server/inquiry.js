@@ -214,8 +214,28 @@ async function persistToSupabase(inquiry, submittedAt, env, fetchImpl) {
       body: JSON.stringify(record),
       signal: AbortSignal.timeout(10000),
     });
+    if (!res.ok) {
+      const rawText = await res.text().catch(() => '');
+      let errBody = null;
+      try {
+        errBody = rawText ? JSON.parse(rawText) : null;
+      } catch {
+        errBody = null;
+      }
+      console.error('Supabase inquiry insert failed:', {
+        status: res.status,
+        code: errBody?.code ?? null,
+        message: errBody?.message ?? (rawText ? rawText.slice(0, 300) : null),
+        details: errBody?.details ?? null,
+        hint: errBody?.hint ?? null,
+      });
+    }
     return { configured: true, ok: res.ok };
-  } catch {
+  } catch (error) {
+    console.error('Supabase inquiry insert threw exception:', {
+      name: error instanceof Error ? error.name : 'UnknownError',
+      message: error instanceof Error ? error.message : String(error),
+    });
     return { configured: true, ok: false };
   }
 }
