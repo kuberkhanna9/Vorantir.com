@@ -47,21 +47,31 @@ let pageViewSent = false;
 export function captureAttribution(): AttributionData {
   try {
     const existingRaw = sessionStorage.getItem(ATTRIBUTION_KEY);
-    if (existingRaw) {
-      return JSON.parse(existingRaw) as AttributionData;
-    }
+    const existing: AttributionData = existingRaw ? (JSON.parse(existingRaw) as AttributionData) : {};
     const params = new URLSearchParams(window.location.search);
-    const data: AttributionData = {
-      utm_source: params.get('utm_source') || undefined,
-      utm_medium: params.get('utm_medium') || undefined,
-      utm_campaign: params.get('utm_campaign') || undefined,
-      utm_content: params.get('utm_content') || undefined,
-      utm_term: params.get('utm_term') || undefined,
-      landing_page: window.location.pathname + window.location.search,
-      referrer: document.referrer || undefined,
+    const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const;
+
+    const merged: AttributionData = {
+      landing_page: existing.landing_page || window.location.pathname + window.location.search,
+      ...(existing.referrer || document.referrer ? { referrer: existing.referrer || document.referrer } : {}),
     };
-    sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(data));
-    return data;
+
+    let changed = !existingRaw;
+    for (const key of utmKeys) {
+      const incoming = params.get(key)?.trim();
+      const value = incoming || existing[key];
+      if (value) {
+        merged[key] = value;
+      }
+      if (incoming && incoming !== existing[key]) {
+        changed = true;
+      }
+    }
+
+    if (changed) {
+      sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(merged));
+    }
+    return merged;
   } catch {
     return {};
   }
@@ -101,8 +111,10 @@ function saveConsent(prefs: ConsentPreferences) {
 function ensureDataLayer() {
   window.dataLayer = window.dataLayer || [];
   if (!window.gtag) {
-    window.gtag = function gtag(...args: unknown[]) {
-      window.dataLayer.push(args);
+    window.gtag = function gtag() {
+      // Push native Arguments object as required by Google Consent Mode v2 / GTM
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer.push(arguments);
     };
   }
 }
@@ -118,11 +130,13 @@ function applyGoogleConsent(prefs: ConsentPreferences, isDefault = false) {
     security_storage: 'granted',
   };
   window.gtag?.('consent', isDefault ? 'default' : 'update', payload);
-  window.dataLayer.push({
-    event: 'vorantir_consent_update',
-    consent_analytics: prefs.analytics,
-    consent_marketing: prefs.marketing,
-  });
+  if (!isDefault) {
+    window.dataLayer.push({
+      event: 'vorantir_consent_update',
+      consent_analytics: prefs.analytics,
+      consent_marketing: prefs.marketing,
+    });
+  }
 }
 
 function loadScriptOnce(id: string, src: string) {
@@ -225,8 +239,63 @@ export function trackEvent(eventName: string, params: Record<string, unknown> = 
   }
 }
 
+function ensureConsentBannerElement(): HTMLElement | null {
+  const existing = document.getElementById('vorantirConsentBanner');
+  if (existing) return existing;
+  if (!document.body) return null;
+
+  const wrapper = document.createElement('div');
+  wrapper.innerHTML = `<aside id="vorantirConsentBanner" role="dialog" aria-label="Privacy and cookie preferences" aria-live="polite"
+    class="hidden fixed bottom-4 left-4 right-4 md:left-6 md:right-auto md:max-w-[460px] z-[120] bg-[#FAF9F6] border border-[#D8D3C8] rounded-xl shadow-2xl p-5 text-left">
+    <div class="flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-4">
+        <span class="font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9E814D]">Privacy &amp; Telemetry</span>
+      </div>
+      <p class="font-sans text-[13px] leading-[1.55] text-[#4A4A4A]">
+        Vorantir Intelligence uses essential storage for inquiry security and, with your consent, analytics and advertising attribution cookies.
+        <a href="/privacy.html" class="underline text-[#121212] hover:text-black">Privacy Policy</a>.
+      </p>
+      <div id="consentDetailsPanel" class="hidden pt-2 border-t border-[#E8E5DF] flex flex-col gap-2.5 text-[12px] font-sans text-[#121212]">
+        <label class="flex items-center justify-between gap-3">
+          <span>Essential Security &amp; Forms <span class="text-[#737373]">(Always active)</span></span>
+          <input type="checkbox" checked disabled class="accent-[#121212]" />
+        </label>
+        <label class="flex items-center justify-between gap-3 cursor-pointer">
+          <span>Analytics &amp; Performance (GA4, Clarity)</span>
+          <input type="checkbox" id="consentAnalytics" class="accent-[#121212]" />
+        </label>
+        <label class="flex items-center justify-between gap-3 cursor-pointer">
+          <span>Advertising Attribution (Google Ads, Meta)</span>
+          <input type="checkbox" id="consentMarketing" class="accent-[#121212]" />
+        </label>
+        <button type="button" id="consentSaveCustom"
+          class="mt-1 w-full py-2 px-3 bg-[#121212] text-white rounded-lg text-[12px] font-medium hover:bg-black transition-colors cursor-pointer">
+          Save Preferences
+        </button>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <button type="button" id="consentAcceptAll"
+          class="flex-1 py-2 px-3 bg-[#121212] text-white rounded-lg font-sans text-[12px] font-medium hover:bg-black transition-colors cursor-pointer">
+          Accept All
+        </button>
+        <button type="button" id="consentRejectAll"
+          class="flex-1 py-2 px-3 bg-white border border-[#D8D3C8] text-[#121212] rounded-lg font-sans text-[12px] font-medium hover:bg-[#F3F1EC] transition-colors cursor-pointer">
+          Necessary Only
+        </button>
+        <button type="button" id="consentCustomizeBtn"
+          class="py-2 px-3 bg-transparent text-[#555555] hover:text-[#121212] font-sans text-[12px] underline cursor-pointer">
+          Customize
+        </button>
+      </div>
+    </div>
+  </aside>`;
+  const banner = wrapper.firstElementChild as HTMLElement | null;
+  if (banner) document.body.appendChild(banner);
+  return banner;
+}
+
 function renderConsentUI(onSave: (prefs: ConsentPreferences) => void) {
-  const banner = document.getElementById('vorantirConsentBanner');
+  const banner = ensureConsentBannerElement();
   const prefsToggle = document.getElementById('cookiePrefsBtn');
   if (!banner) return;
 
