@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { handleInquiry } from '../server/inquiry.js';
+import {
+  buildCustomerAcknowledgementEmail,
+  buildInternalInquiryEmail,
+  escapeHtml,
+} from '../server/email-templates.js';
 import endpoint from '../api/inquiry.js';
 
 const env = { RESEND_API_KEY: 'test-placeholder-not-a-real-key', INQUIRY_FROM_EMAIL: 'Vorantir <hello@vorantir.com>' };
@@ -31,10 +36,13 @@ test('sends the approved fields to hello with a fixed sender and visitor Reply-T
   assert.deepEqual(email.to, ['hello@vorantir.com']);
   assert.equal(email.from, env.INQUIRY_FROM_EMAIL);
   assert.equal(email.reply_to, payload.email);
+  assert.equal(email.subject, 'New Intelligence Inquiry — <script>Example</script>');
   assert.match(email.text, /Company domain: www.example.com/);
   assert.match(email.text, /Area of interest: Managed Service/);
   assert.match(email.text, /Please inspect our citations/);
-  assert.equal(email.html, undefined);
+  assert.equal(typeof email.html, 'string');
+  assert(!email.html.includes('<script>Example</script>'));
+  assert(email.html.includes('&lt;script&gt;Example&lt;/script&gt;'));
   assert.equal(response.headers.get('Cache-Control'), 'no-store');
 });
 
@@ -145,4 +153,85 @@ test('rate limits repeated requests from the same IP address', async () => {
   const blocked = await handleInquiry(request(payload, { 'x-forwarded-for': '203.0.113.42' }), env, deliver);
   assert.equal(blocked.status, 429);
   assert(blocked.headers.get('Retry-After'));
+});
+
+test('escapeHtml escapes special HTML characters', () => {
+  assert.equal(
+    escapeHtml(`<script attr="x" single='y'>&</script>`),
+    '&lt;script attr=&quot;x&quot; single=&#39;y&#39;&gt;&amp;&lt;/script&gt;'
+  );
+});
+
+test('buildInternalInquiryEmail renders branded HTML and escapes user input', () => {
+  const xssInquiry = {
+    fullName: 'Alice <img src=x onerror=alert(1)>',
+    email: 'alice@example.com',
+    organisation: 'Acme & "Co"',
+    domain: 'acme.com',
+    interest: 'Combined',
+    scope: 'Line 1\n<b>Bold</b>',
+    submissionId: '12345678-1234-4123-8123-123456789abc',
+    attribution: {
+      utm_source: 'google',
+      utm_medium: 'cpc',
+      utm_campaign: 'q4_launch<script>',
+      landing_page: '/?utm_source=google',
+    },
+  };
+  const { subject, html, text } = buildInternalInquiryEmail(xssInquiry, '2026-12-19T18:55:00.000Z');
+  assert.equal(subject, 'New Intelligence Inquiry — Acme & "Co"');
+  assert(html.includes('https://vorantir.com/images/logo.svg'));
+  assert(html.includes('https://vorantir.com/images/logo.png'));
+  assert(html.includes('NEW BUSINESS INQUIRY'));
+  assert(html.includes('An organisation has requested an investigation.'));
+  assert(html.includes('mailto:alice%40example.com'));
+  assert(html.includes('Alice &lt;img src=x onerror=alert(1)&gt;'));
+  assert(html.includes('Acme &amp; &quot;Co&quot;'));
+  assert(html.includes('Line 1<br />&lt;b&gt;Bold&lt;/b&gt;'));
+  assert(html.includes('q4_launch&lt;script&gt;'));
+  assert(!html.includes('<img src=x'));
+  assert(!html.includes('q4_launch<script>'));
+  assert(text.includes('utm_source: google'));
+});
+
+test('buildCustomerAcknowledgementEmail renders branded HTML, escapes input, and omits internal attribution', () => {
+  const inquiry = {
+    fullName: 'Bob <script>alert(1)</script>',
+    email: 'bob@example.com',
+    organisation: 'Beta & Sons',
+    domain: 'beta.example',
+    interest: 'SaaS Platform',
+    scope: 'Internal scope note',
+    submissionId: '12345678-1234-4123-8123-123456789abc',
+    attribution: {
+      utm_source: 'meta_secret_campaign',
+      utm_campaign: 'internal_retargeting',
+    },
+  };
+  const { subject, html, text } = buildCustomerAcknowledgementEmail(inquiry);
+  assert.equal(subject, 'Your Inquiry Has Been Received — Vorantir Intelligence');
+  assert(html.includes('https://vorantir.com/images/logo.svg'));
+  assert(html.includes('https://vorantir.com/images/logo.png'));
+  assert(html.includes('The investigation begins with evidence.'));
+  assert(html.includes('Every investigation begins with a question. Our team will review your submission and determine the appropriate next steps.'));
+  assert(html.includes('https://vorantir.com'));
+  assert(html.includes('Bob &lt;script&gt;alert(1)&lt;/script&gt;'));
+  assert(html.includes('Beta &amp; Sons'));
+  assert(!html.includes('<script>alert(1)</script>'));
+  assert(!html.includes('meta_secret_campaign'));
+  assert(!text.includes('meta_secret_campaign'));
+  assert(text.includes('Every investigation begins with a question.'));
+});
+
+test('customer acknowledgement failure does not fail the inquiry submission', async () => {
+  let emailCount = 0;
+  const deliver = async () => {
+    emailCount += 1;
+    if (emailCount === 1) return Response.json({ id: 'internal-ok' });
+    return Response.json({ message: 'ack failed' }, { status: 500 });
+  };
+  const response = await handleInquiry(request(), { ...env, INQUIRY_SEND_ACK: 'true' }, deliver);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { ok: true });
+  assert.equal(emailCount, 2);
 });

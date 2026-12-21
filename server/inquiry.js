@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { Readable } from 'node:stream';
+import { buildCustomerAcknowledgementEmail, buildInternalInquiryEmail } from './email-templates.js';
 
 const MAX_BYTES = 24000;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
@@ -293,26 +294,7 @@ export async function handleInquiry(request, env = process.env, fetchImpl = fetc
     return fail(502, 'We couldn’t record your inquiry. Please retry or email hello@vorantir.com.');
   }
 
-  const attrLines = Object.entries(inquiry.attribution)
-    .filter(([, val]) => Boolean(val))
-    .map(([key, val]) => `${key}: ${val}`);
-
-  const message = [
-    'New Vorantir Intelligence inquiry',
-    '',
-    `Submitted (UTC): ${submittedAt}`,
-    `Name: ${inquiry.fullName}`,
-    `Email: ${inquiry.email}`,
-    `Organisation: ${inquiry.organisation}`,
-    `Company domain: ${inquiry.domain}`,
-    `Area of interest: ${inquiry.interest}`,
-    '',
-    'Investigation scope:',
-    inquiry.scope || 'Not specified',
-    '',
-    ...(attrLines.length > 0 ? ['Attribution:', ...attrLines, ''] : []),
-    `Submission reference: ${inquiry.submissionId}`,
-  ].join('\n');
+  const internalEmail = buildInternalInquiryEmail(inquiry, submittedAt);
 
   const hash = createHash('sha256')
     .update(
@@ -340,8 +322,9 @@ export async function handleInquiry(request, env = process.env, fetchImpl = fetc
         from,
         to: [toInbox],
         reply_to: inquiry.email,
-        subject: `Website inquiry — ${inquiry.organisation}`,
-        text: message,
+        subject: internalEmail.subject,
+        html: internalEmail.html,
+        text: internalEmail.text,
       }),
       signal: AbortSignal.timeout(12000),
     });
@@ -352,22 +335,7 @@ export async function handleInquiry(request, env = process.env, fetchImpl = fetc
 
     // Optional automated visitor acknowledgement (best-effort after primary delivery succeeds)
     if (env.INQUIRY_SEND_ACK === 'true') {
-      const ackText = [
-        `Hello ${inquiry.fullName},`,
-        '',
-        'Thank you for contacting Vorantir Intelligence.',
-        'We have received your investigation inquiry and will review your details shortly.',
-        '',
-        `Organisation: ${inquiry.organisation}`,
-        `Domain: ${inquiry.domain}`,
-        `Area of interest: ${inquiry.interest}`,
-        `Reference: ${inquiry.submissionId}`,
-        '',
-        'If you have additional context to share, simply reply to this email.',
-        '',
-        'Vorantir Intelligence',
-        'https://vorantir.com',
-      ].join('\n');
+      const ackEmail = buildCustomerAcknowledgementEmail(inquiry);
 
       await fetchImpl('https://api.resend.com/emails', {
         method: 'POST',
@@ -380,8 +348,9 @@ export async function handleInquiry(request, env = process.env, fetchImpl = fetc
           from,
           to: [inquiry.email],
           reply_to: toInbox,
-          subject: 'Vorantir Intelligence — Inquiry received',
-          text: ackText,
+          subject: ackEmail.subject,
+          html: ackEmail.html,
+          text: ackEmail.text,
         }),
         signal: AbortSignal.timeout(8000),
       }).catch(() => null);
