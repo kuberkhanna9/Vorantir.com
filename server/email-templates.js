@@ -48,7 +48,7 @@ function renderEmailShell(innerHtml, footerText) {
             <td style="padding:36px 36px 28px 36px;border-bottom:1px solid #E8E5DF;">
               <picture>
                 <source srcset="${LOGO_SVG_URL}" type="image/svg+xml" />
-                <img src="${LOGO_PNG_URL}" alt="Vorantir Intelligence" height="24" style="display:block;height:24px;width:auto;border:0;" />
+                <img src="${LOGO_PNG_URL}" alt="Vorantir Intelligence" height="34" style="display:block;height:34px;width:auto;border:0;" />
               </picture>
             </td>
           </tr>
